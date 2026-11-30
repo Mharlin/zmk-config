@@ -11,7 +11,7 @@ ZMK firmware config for a Keebart **Piantor Pro BT, 36-key (5-column)** wireless
 
 ## Git remotes
 - `origin` = `Mharlin/zmk-config` (push here, branch `main`)
-- `upstream` = `keebart/zmk-config` (vendor; fetch only; history is unrelated, so merge with `--allow-unrelated-histories` and keep local keymap files)
+- `upstream` currently points to `zmkfirmware/unified-zmk-config-template`, not the vendor. Check remotes and live state before fetching or merging any vendor changes.
 - With `gh`, always pass `-R Mharlin/zmk-config`; the default repo may resolve to the old upstream template.
 
 ## Building
@@ -22,30 +22,24 @@ ZMK firmware config for a Keebart **Piantor Pro BT, 36-key (5-column)** wireless
   - Output: `.build/firmware/*.uf2` (left/right + settings_reset). Confirmed `cmp`-identical to the artifacts from the matching GitHub Actions run.
   - Two container quirks the script works around: (1) `west update` hits a git "dubious ownership" error on the bind-mounted repo, fixed by `git config --global --add safe.directory '*'` on every container invocation; (2) `west zephyr-export` registers the Zephyr CMake package under `$HOME`, which doesn't persist across `--rm` containers unless `$HOME` is bind-mounted too (`.build/container-home/`) — without that, `west build` fails with `find_package(Zephyr)` not found.
 
-## Flashing (status: NOT yet flashed with the latest firmware)
-Flashing needs USB (the bootloader is a USB drive; no flashing over Bluetooth).
-1. Plug a half in with a USB-C **data** cable.
-2. Double-press the small reset button on the back of the PCB quickly. A drive (NICENANO or similar) mounts.
-3. Copy the half's `.uf2` onto it; the drive disappears and the half reboots.
-4. Order: left half (central) first, then right.
-- First time or pairing trouble: flash `*_settings_reset.uf2` to **both** halves, then the normal files.
-- The keyboard was already connected over Bluetooth with the earlier firmware. Latest firmware (with bootloader keys) has not been flashed: the previous computer would not mount the USB drive. Latest `.uf2` files: download from the most recent successful Actions run.
-- Once running the latest firmware, enter the bootloader from the keyboard: hold the Esc thumb (Media layer) and press the Q-position key (left half) or the M-position key (right half). It resets the half the key is on.
+## Flashing and hardware status
+- Normal firmware flashes preserve Bluetooth and split pairings. Do not use settings-reset firmware without explicit authorization; it erases pairings as well as Studio settings.
+- Connect a half with a USB-C data cable, double-press reset, and copy its matching UF2 to the mounted bootloader drive. Flash left (central) first when both need updates.
+- Esc/Media + Q-position enters the left bootloader; Esc/Media + M-position enters the right bootloader. Only the half whose key is pressed resets.
+- The left half has been flashed with Studio BLE firmware; readback was verified. Backspace/Num tap-then-hold repeat was verified on hardware. The later Delete/Fun repeat change has not been verified; it replaces F13. Central keymap changes need only a left flash.
+- Studio saved bindings can override later firmware keymap defaults; inspect and preserve them before applying firmware. See README for restore implications.
 
-## Things to verify on hardware (nothing here was tested on the real keyboard)
-- Home row mods (hold-tap `balanced`, 200 ms) and thumb layer-taps
-- Å/Ä/Ö on the Num layer (macOS Option+U dead key; shifted variants release shift first)
-- Double-tap Del sends F13 (Karabiner maps F13 -> Fn); hold Del = Fun layer
-- Mouse move/scroll/click keys (`CONFIG_ZMK_POINTING=y`)
-- App launcher keys on the Nav layer send Hyper chords (see `docs/launcher/`), check the Alfred workflow is imported and each chord opens its app
-- ZMK Studio: unlock key (Media layer, W position) and connecting over USB to the left half
-- Bluetooth profiles: Fun layer, top row of right half (BT 1-4); M-position on the middle row clears the current profile
+## Still to verify on hardware
+- Delete/Fun tap, hold and tap-then-hold repeat; home row mods and other thumb layer-taps
+- Å/Ä/Ö on Num, pointing keys, Bluetooth profile selection and clearing
+- Studio USB and a saved binding write and power-cycle persistence
+- App launcher keys on the Nav layer send Hyper chords (see `docs/launcher/`): the Alfred workflow must be imported and each chord must open its app
 
 ## Conventions
 - Keep README.md in sync with keymap/config changes.
 - `TODO.md` holds open ideas and tasks. Tick or remove items there when done.
 - After a keymap change, regenerate `docs/layout.html` with `python3 scripts/render_layout.py` and refresh `docs/layout.png` with `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --force-device-scale-factor=1 --screenshot=docs/layout.png --window-size=1000,4200 file://$PWD/docs/layout.html`.
-- ZMK Studio unlock is the W-position key on the Media layer. Studio is only enabled on the left half build (`snippet: studio-rpc-usb-uart` in `build.yaml`).
+- ZMK Studio unlock is the W-position key on the Media layer. Studio is only enabled on the left half build (`snippet: studio-rpc-usb-uart` and `CONFIG_ZMK_STUDIO` in `build.yaml`).
 - Tap-dance layer-lock keys: single tap does nothing, double tap = `&to <layer>`. A lock only sticks when it targets a different layer than the one held with a thumb (ZMK v0.3: `&to` and `&mo` share one on/off bit per layer, so releasing the thumb switches the lock off). Never put a `td_X` for layer X on layer X. Fun has no lock.
 
 ## Runbook: flash a new build and re-apply Studio state

@@ -2,7 +2,7 @@
 """Minimal build.yaml matrix reader (avoids a PyYAML dependency).
 
 build.yaml here is always a flat list of mappings under `include:`, each with
-`board`, optional `shield` and `snippet`, and `artifact-name` keys -- this parses exactly
+`board`, optional `shield`, `snippet`, and `cmake-args`, and `artifact-name` keys -- this parses exactly
 that shape, nothing more general.
 """
 import json
@@ -28,6 +28,10 @@ def parse(path):
             m = re.match(r"\s*snippet:\s*(\S+)", line)
             if m:
                 current["snippet"] = m.group(1)
+                continue
+            m = re.match(r"\s*cmake-args:\s*(.*?)\s*$", line)
+            if m:
+                current["cmake-args"] = m.group(1)
                 continue
             m = re.match(r"\s*artifact-name:\s*(\S+)", line)
             if m:

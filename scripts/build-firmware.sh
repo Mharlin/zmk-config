@@ -87,6 +87,11 @@ python3 "$MATRIX_PY" "$REPO_ROOT/build.yaml" list | while IFS= read -r entry; do
   board="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["board"])' "$entry")"
   shield="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("shield",""))' "$entry")"
   snippet="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("snippet",""))' "$entry")"
+  cmake_args="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("cmake-args", ""))' "$entry")"
+  case "$cmake_args" in
+    ""|-DCONFIG_ZMK_STUDIO=y) ;;
+    *) echo "Unsupported cmake-args: $cmake_args" >&2; exit 1 ;;
+  esac
   artifact="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["artifact-name"])' "$entry")"
 
   build_dir="/workspace/.build/builds/${artifact}"
@@ -104,7 +109,7 @@ python3 "$MATRIX_PY" "$REPO_ROOT/build.yaml" list | while IFS= read -r entry; do
     cd /workspace/.build/zmk-ws
     west build ${snippet_arg} -s zmk/app -d '${build_dir}' -b '${board}' -- \
       -DZMK_CONFIG=/workspace/.build/zmk-ws/config \
-      ${shield_arg} \
+      ${shield_arg} ${cmake_args} \
       -DZMK_EXTRA_MODULES=/workspace
   "
 

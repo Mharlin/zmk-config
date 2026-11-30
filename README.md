@@ -6,7 +6,7 @@
 - Keymap: `config/piantor_pro_bt_5col.keymap`, options: `config/piantor_pro_bt_5col.conf`
 - Board definition + display shield (from [keebart/zmk-config](https://github.com/keebart/zmk-config), the vendor repo): `boards/`
 - Build: push, then download the `.uf2` artifacts from the GitHub Actions run.
-- Flash: double-tap reset on a half, drag the matching `.uf2` onto the drive that appears. First time (or if halves won't pair), flash the `*_settings_reset` file to both halves, then the normal files.
+- Flash: double-tap reset on a half, drag the matching `.uf2` onto the drive that appears. Normal flashes preserve pairings. Settings-reset firmware erases Bluetooth and split pairings and saved Studio settings; use it only if deliberately needed.
 - Bluetooth: advertised as `Piantor Pro BT`. Hold the Del thumb (Fun layer): BT 1 is the first right top-row key, and BT 2–4 follow the Base-lock key. The key under BT 1 clears the current profile.
 - Backspace (middle right thumb): tap for Backspace, hold for Num, or tap and hold again within 500 ms to repeat Backspace. This was flashed to the left half and verified on hardware.
 - Delete (outer right thumb): tap for Delete, hold for Fun, or tap and hold again within 500 ms to repeat Delete. This change is prepared but not hardware verified; it replaces F13.
@@ -83,11 +83,11 @@ repository root. The build only generates firmware; it does not flash it.
 
 ## Live keymap changes over Bluetooth (experimental)
 
-The left firmware can enable ZMK Studio over BLE. The local Studio build puts
+The left firmware enables ZMK Studio over BLE and USB. The build puts
 `&studio_unlock` on the Media layer at the left W position: hold the Esc thumb
 and press that key. The left half was flashed with this build and its firmware
 readback was verified on 27 November 2026.
-The right half does not need Studio enabled. Normal firmware flashes retain
+The prepared USB-enabled build and four extra reserved layers require a new left-half flash. The right half does not need Studio enabled for central keymap changes. Normal firmware flashes retain
 Bluetooth pairings; do not flash settings-reset firmware for this feature.
 
 The `tools/studio_rpc/studio.py` client is an experimental macOS BLE client for
@@ -130,6 +130,11 @@ locked out, reflashing alone will not clear saved Studio bindings: restoring
 stock settings through Studio requires an unlock; a full settings reset is a
 last resort and also erases Bluetooth and split pairings.
 
-The prepared local firmware is `.local-zmk/build-left-studio/zephyr/zmk.uf2`.
-The GitHub build matrix also enables Studio for the left half. The binary is
-not flashed automatically; approval is needed before flashing.
+The prepared combined firmware is `.local-zmk/build-left-studio-prepared/zephyr/zmk.uf2`.
+The build matrix enables the Studio USB snippet and Studio itself for the left half; the snippet also keeps compatible built-in behaviors for Studio. Four reserved layers can be enabled and populated in Studio after flashing. Existing eight layer numbers stay in order; verify the extra slots and any previously saved layer ordering in Studio after flashing. The binary is not flashed automatically.
+
+### Studio scope and saved settings
+
+[ZMK Studio capabilities](https://v0-3-branch.zmk.dev/docs/features/studio) include assigning available built-in and compiled custom behaviors, changing their binding parameters, renaming layers and enabling the reserved layers. It cannot create or edit macro definitions, hold-tap timing, tap dances, combos or conditional layers; these still require firmware changes. The stock map, generated layout and Studio snapshot may differ from the live saved map. New layers need an accessible layer-switch binding assigned in Studio. Avoid changing the Esc/Media thumb and Media W unlock, or provide a tested alternative first.
+
+Before a future flash, capture and review the live map. A normal flash preserves saved Studio changes, so changed stock bindings may not appear. Studio’s **Restore Stock Settings** clears saved Studio keymap changes and returns to the flashed defaults; it is distinct from the full settings-reset firmware and, in the pinned ZMK source, does not clear Bluetooth pairings. It discards live customizations, so record them first. Neither restore nor a flash has been performed as part of this preparation. The experimental snapshot is not an automatic restore.
