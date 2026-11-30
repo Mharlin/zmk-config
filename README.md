@@ -2,6 +2,7 @@
 
 36-key (5-column) Piantor Pro BT. Port of my QMK Kyria keymap (Colemak-DH, home row mods, 8 layers) to ZMK.
 
+- Ideas and things still to do (flash for Studio, Nav shortcuts review, better app launching): [TODO.md](TODO.md)
 - Keymap: `config/piantor_pro_bt_5col.keymap`, options: `config/piantor_pro_bt_5col.conf`
 - Board definition + display shield (from [keebart/zmk-config](https://github.com/keebart/zmk-config), the vendor repo): `boards/`
 - Build: push, then download the `.uf2` artifacts from the GitHub Actions run.

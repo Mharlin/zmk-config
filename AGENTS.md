@@ -44,6 +44,7 @@ Flashing needs USB (the bootloader is a USB drive; no flashing over Bluetooth).
 
 ## Conventions
 - Keep README.md in sync with keymap/config changes.
+- `TODO.md` holds open ideas and tasks. Tick or remove items there when done.
 - After a keymap change, regenerate `docs/layout.html` with `python3 scripts/render_layout.py` and refresh `docs/layout.png` with `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --force-device-scale-factor=1 --screenshot=docs/layout.png --window-size=1000,4200 file://$PWD/docs/layout.html`.
 - ZMK Studio unlock is the W-position key on the Media layer. Studio is only enabled on the left half build (`snippet: studio-rpc-usb-uart` in `build.yaml`).
 - Tap-dance layer-lock keys: single tap does nothing, double tap = `&to <layer>`.
