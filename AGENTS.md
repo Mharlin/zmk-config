@@ -38,9 +38,13 @@ Flashing needs USB (the bootloader is a USB drive; no flashing over Bluetooth).
 - Double-tap Del sends F13 (Karabiner maps F13 -> Fn); hold Del = Fun layer
 - Mouse move/scroll/click keys (`CONFIG_ZMK_POINTING=y`)
 - App launcher macros on the Nav layer (Cmd+Space, wait 200 ms, type name, Enter)
+- ZMK Studio: unlock key (Media layer, W position) and connecting over USB to the left half
+- Herdr launcher key on the Nav layer (types `herdr`, replaced the Ghostty key)
 - Bluetooth profiles: Fun layer, top row of right half (BT 1-4); M-position on the middle row clears the current profile
 
 ## Conventions
 - Keep README.md in sync with keymap/config changes.
+- After a keymap change, regenerate `docs/layout.html` with `python3 scripts/render_layout.py` and refresh `docs/layout.png` with `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --force-device-scale-factor=1 --screenshot=docs/layout.png --window-size=1000,4200 file://$PWD/docs/layout.html`.
+- ZMK Studio unlock is the W-position key on the Media layer. Studio is only enabled on the left half build (`snippet: studio-rpc-usb-uart` in `build.yaml`).
 - Tap-dance layer-lock keys: single tap does nothing, double tap = `&to <layer>`.
 - Don't commit `*.uf2` (gitignored by the template).
