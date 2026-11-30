@@ -1,1 +1,5 @@
 .build/
+.local-zmk/
+*.uf2
+__pycache__/
+*.py[cod]

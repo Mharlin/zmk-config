@@ -104,20 +104,24 @@
             bindings = <&none>, <&to MEDIA>;
         };
 
-        // Del/Fn: tap = Del, double-tap = F13 (Karabiner maps F13 -> Fn), hold = Fun layer
-        td_del_f13: td_del_f13 {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
+        // Tap = Backspace; hold = Num; tap then hold quickly = repeating Backspace.
+        bspc_num: bspc_num {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
             tapping-term-ms = <200>;
-            bindings = <&kp DEL>, <&kp F13>;
+            quick-tap-ms = <500>;
+            bindings = <&mo>, <&kp>;
         };
+
+        // Tap = Delete; hold = Fun; tap then hold quickly = repeating Delete.
         del_fn: del_fn {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
-            quick-tap-ms = <200>;
-            bindings = <&mo>, <&td_del_f13>;
+            quick-tap-ms = <500>;
+            bindings = <&mo>, <&kp>;
         };
 
         // Swedish letters via macOS Option+U dead key. Shifted variants release shift for the
@@ -176,7 +180,7 @@
 &kp Q  &kp W  &kp F  &kp P  &kp B  &kp J  &kp L  &kp U  &kp Y  &kp SQT
 &hml LGUI A  &hml LALT R  &hml LCTRL S  &hml LSHFT T  &kp G  &kp M  &hmr LSHFT N  &hmr LCTRL E  &hmr LALT I  &hmr LGUI O
 &lt BUTTON Z  &hml RALT X  &kp C  &kp D  &kp V  &kp K  &kp H  &kp COMMA  &hmr RALT DOT  &lt BUTTON FSLH
-                                       &lt MEDIA ESC   &lt NAV SPACE   &lt MOUSE TAB   &lt SYM RET   &lt NUM BSPC   &del_fn FUN 0
+                                       &lt MEDIA ESC   &lt NAV SPACE   &lt MOUSE TAB   &lt SYM RET   &bspc_num NUM BSPC   &del_fn FUN DEL
             >;
         };
 

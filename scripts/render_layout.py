@@ -61,6 +61,8 @@ def label(b):
         return (kp(p[1]), MODS[p[0]], "mod")
     if name == "&lt":
         return (kp(p[1]), LAYERS[p[0]], "layer")
+    if name == "&bspc_num":
+        return ("⌫", "Num", "layer")
     if name == "&del_fn":
         return ("Del", "Fun", "layer")
     if name == "&sk":

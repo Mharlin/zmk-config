@@ -4,6 +4,7 @@ include:
     shield: sharp_mip
     snippet: studio-rpc-usb-uart
     artifact-name: piantor_pro_bt_5col_left
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
   - board: piantor_pro_bt_5col_right
     shield: sharp_mip
     artifact-name: piantor_pro_bt_5col_right
