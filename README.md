@@ -9,7 +9,7 @@
 - Flash: double-tap reset on a half, drag the matching `.uf2` onto the drive that appears. Normal flashes preserve pairings. Settings-reset firmware erases Bluetooth and split pairings and saved Studio settings; use it only if deliberately needed.
 - Bluetooth: advertised as `Piantor Pro BT`. Hold the Del thumb (Fun layer): BT 1 is the first right top-row key, and BT 2–4 follow the Base-lock key. The key under BT 1 clears the current profile.
 - Backspace (middle right thumb): tap for Backspace, hold for Num, or tap and hold again within 500 ms to repeat Backspace. This was flashed to the left half and verified on hardware.
-- Delete (outer right thumb): tap for Delete, hold for Fun, or tap and hold again within 500 ms to repeat Delete. This change is prepared but not hardware verified; it replaces F13.
+- Delete (outer right thumb): tap for Delete, hold for Fun, or tap and hold again within 500 ms to repeat Delete. This change was flashed to the left half on 30 November 2026 but is not hardware verified; it replaces F13.
 
 - Bootloader (no reset button needed): hold the Esc thumb (Media layer), then press the Q-position key to flash the left half or the M-position key to flash the right half. It resets the half the key sits on, so use the matching half's key.
 - ZMK Studio (change key bindings without rebuilding, not yet tested on hardware): the left half is built with the `studio-rpc-usb-uart` snippet. Connect the left half over USB, hold the Esc thumb and press the W-position key (Media layer) to unlock, then open [zmk.studio](https://zmk.studio). Studio can only rebind a key to a behavior that already exists in the firmware, so it cannot change what a macro types. The Nav-layer app launchers are plain Hyper chords for that reason, see `docs/launcher/`.
@@ -87,7 +87,7 @@ The left firmware enables ZMK Studio over BLE and USB. The build puts
 `&studio_unlock` on the Media layer at the left W position: hold the Esc thumb
 and press that key. The left half was flashed with this build and its firmware
 readback was verified on 27 November 2026.
-The prepared USB-enabled build and four extra reserved layers require a new left-half flash. The right half does not need Studio enabled for central keymap changes. Normal firmware flashes retain
+The USB-enabled build with four extra reserved layers was flashed to the left half on 30 November 2026; the keyboard returned over USB, but Studio access and extra layers still need verification. The right half does not need Studio enabled for central keymap changes. Normal firmware flashes retain
 Bluetooth pairings; do not flash settings-reset firmware for this feature.
 
 The `tools/studio_rpc/studio.py` client is an experimental macOS BLE client for

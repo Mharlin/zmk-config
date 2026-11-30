@@ -26,7 +26,7 @@ ZMK firmware config for a Keebart **Piantor Pro BT, 36-key (5-column)** wireless
 - Normal firmware flashes preserve Bluetooth and split pairings. Do not use settings-reset firmware without explicit authorization; it erases pairings as well as Studio settings.
 - Connect a half with a USB-C data cable, double-press reset, and copy its matching UF2 to the mounted bootloader drive. Flash left (central) first when both need updates.
 - Esc/Media + Q-position enters the left bootloader; Esc/Media + M-position enters the right bootloader. Only the half whose key is pressed resets.
-- The left half has been flashed with Studio BLE firmware; readback was verified. Backspace/Num tap-then-hold repeat was verified on hardware. The later Delete/Fun repeat change has not been verified; it replaces F13. Central keymap changes need only a left flash.
+- The left half was flashed on 30 November 2026 with the prepared Studio USB/BLE firmware and returned over USB; Studio access remains to be verified. Earlier Studio BLE readback and Backspace/Num tap-then-hold repeat were verified. Delete/Fun repeat was flashed but has not been hardware verified; it replaces F13. Central keymap changes need only a left flash.
 - Studio saved bindings can override later firmware keymap defaults; inspect and preserve them before applying firmware. See README for restore implications.
 
 ## Still to verify on hardware

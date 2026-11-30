@@ -4,7 +4,7 @@ Ideas and things to implement for the Piantor Pro BT keymap. Plain checklist, ne
 
 ## 1. Verify the prepared Studio build
 
-- [ ] With authorization, flash the prepared combined Studio USB/BLE build to the left half; normal firmware preserves pairings. The right half does not need a flash for central keymap changes.
+- [x] Flash the prepared combined Studio USB/BLE build to the left half; it returned over USB on 30 November 2026. The right half does not need a flash for central keymap changes.
 - [ ] Verify USB Studio connection and a binding write, readback and power-cycle persistence. BLE readback was verified previously; writes remain untested.
 - [ ] Verify Delete/Fun tap-then-hold repeat. Backspace/Num repeat was confirmed on hardware.
 - [ ] Before changing firmware or restoring stock, capture and review saved Studio bindings. Restore Stock Settings discards those bindings; do not use full settings-reset firmware casually because it also erases pairings.
