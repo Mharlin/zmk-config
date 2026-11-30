@@ -185,11 +185,11 @@
             bindings = <&macro_tap &kp LG(SPACE)>, <&macro_wait_time 200>,
                        <&macro_tap &kp Z &kp E &kp N &kp RET>;
         };
-        app_ghostty: app_ghostty {
+        app_herdr: app_herdr {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&macro_tap &kp LG(SPACE)>, <&macro_wait_time 200>,
-                       <&macro_tap &kp G &kp H &kp O &kp S &kp T &kp T &kp Y &kp RET>;
+                       <&macro_tap &kp H &kp E &kp R &kp D &kp R &kp RET>;
         };
         app_slack: app_slack {
             compatible = "zmk,behavior-macro";
@@ -227,7 +227,7 @@
         nav_layer {
             display-name = "Nav";
             bindings = <
-&app_slack  &app_ghostty  &app_vscode  &app_intellij  &app_zen  SC_REDO  SC_PASTE  SC_COPY  SC_CUT  SC_UNDO
+&app_slack  &app_herdr  &app_vscode  &app_intellij  &app_zen  SC_REDO  SC_PASTE  SC_COPY  SC_CUT  SC_UNDO
 &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &app_logseq  &caps_word  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT
 &none  &td_base  &td_num  &td_nav  &app_claude  &kp INS  &kp HOME  &kp PG_DN  &kp PG_UP  &kp END
                                  &none        &none          &none           &kp RET   &kp BSPC  &kp DEL
@@ -287,7 +287,7 @@ SC_UNDO  SC_CUT  SC_COPY  SC_PASTE  SC_REDO  SC_REDO  SC_PASTE  SC_COPY  SC_CUT 
         media_layer {
             display-name = "Media";
             bindings = <
-&bootloader  &none  &none  &td_base  &none  SC_REDO  SC_PASTE  SC_COPY  SC_CUT  SC_UNDO
+&bootloader  &studio_unlock  &none  &td_base  &none  SC_REDO  SC_PASTE  SC_COPY  SC_CUT  SC_UNDO
 &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &none  &bootloader  &kp C_PREV  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_NEXT
 &none  &kp RALT  &td_sym  &td_mouse  &none  &none  &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT
                             &none      &none      &none     &mkp MB2 &mkp MB1         &kp C_MUTE

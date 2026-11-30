@@ -2,7 +2,7 @@
 """Minimal build.yaml matrix reader (avoids a PyYAML dependency).
 
 build.yaml here is always a flat list of mappings under `include:`, each with
-`board`, optional `shield`, and `artifact-name` keys -- this parses exactly
+`board`, optional `shield` and `snippet`, and `artifact-name` keys -- this parses exactly
 that shape, nothing more general.
 """
 import json
@@ -25,6 +25,10 @@ def parse(path):
             if m:
                 current["shield"] = m.group(1)
                 continue
+            m = re.match(r"\s*snippet:\s*(\S+)", line)
+            if m:
+                current["snippet"] = m.group(1)
+                continue
             m = re.match(r"\s*artifact-name:\s*(\S+)", line)
             if m:
                 current["artifact-name"] = m.group(1)
@@ -44,7 +48,7 @@ def main():
             print(json.dumps(e))
     elif cmd == "describe":
         for e in entries:
-            print(f"  - board={e['board']} shield={e.get('shield', '-')} artifact={e['artifact-name']}")
+            print(f"  - board={e['board']} shield={e.get('shield', '-')} snippet={e.get('snippet', '-')} artifact={e['artifact-name']}")
     else:
         print(f"Unknown command: {cmd}", file=sys.stderr)
         sys.exit(1)

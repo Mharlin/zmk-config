@@ -86,6 +86,7 @@ mkdir -p "$OUT_DIR"
 python3 "$MATRIX_PY" "$REPO_ROOT/build.yaml" list | while IFS= read -r entry; do
   board="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["board"])' "$entry")"
   shield="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("shield",""))' "$entry")"
+  snippet="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("snippet",""))' "$entry")"
   artifact="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["artifact-name"])' "$entry")"
 
   build_dir="/workspace/.build/builds/${artifact}"
@@ -93,11 +94,15 @@ python3 "$MATRIX_PY" "$REPO_ROOT/build.yaml" list | while IFS= read -r entry; do
   if [ -n "$shield" ]; then
     shield_arg="-DSHIELD=\"$shield\""
   fi
+  snippet_arg=""
+  if [ -n "$snippet" ]; then
+    snippet_arg="-S '$snippet'"
+  fi
 
   echo "==> Building ${artifact} (board=${board} shield=${shield:-none})"
   run_in_container "
     cd /workspace/.build/zmk-ws
-    west build -s zmk/app -d '${build_dir}' -b '${board}' -- \
+    west build ${snippet_arg} -s zmk/app -d '${build_dir}' -b '${board}' -- \
       -DZMK_CONFIG=/workspace/.build/zmk-ws/config \
       ${shield_arg} \
       -DZMK_EXTRA_MODULES=/workspace
