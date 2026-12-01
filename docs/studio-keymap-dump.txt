@@ -258,16 +258,19 @@ layers {
     param1: 458831
   }
   bindings {
-    behavior_id: 15
+    behavior_id: 9
+    param1: 252117018
   }
   bindings {
-    behavior_id: 17
+    behavior_id: 9
+    param1: 252117019
   }
   bindings {
     behavior_id: 25
   }
   bindings {
-    behavior_id: 24
+    behavior_id: 9
+    param1: 252116999
   }
   bindings {
     behavior_id: 9
@@ -294,7 +297,7 @@ layers {
     param1: 458829
   }
   bindings {
-    behavior_id: 15
+    behavior_id: 17
   }
   bindings {
     behavior_id: 15
