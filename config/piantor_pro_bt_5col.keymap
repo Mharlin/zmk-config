@@ -165,18 +165,6 @@
                        <&macro_tap &kp LS(O)>,
                        <&macro_press &kp LSHFT>;
         };
-
-        // Claude Code slash commands, typed without Enter so a stray press cannot fire in the wrong pane
-        cc_wrap: cc_wrap {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&macro_tap &kp SLASH &kp W &kp R &kp A &kp P>;
-        };
-        cc_handoff: cc_handoff {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&macro_tap &kp SLASH &kp H &kp A &kp N &kp D &kp O &kp F &kp F>;
-        };
     };
 
     keymap {
@@ -197,7 +185,7 @@
             bindings = <
 &kp LG(LA(LC(LS(S))))  &kp LG(LA(LC(LS(H))))  &kp LG(LA(LC(LS(V))))  &kp LG(LA(LC(LS(G))))  &kp LG(LA(LC(LS(Z))))  SC_REDO  SC_PASTE  SC_COPY  SC_CUT  SC_UNDO
 &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &kp LG(LA(LC(LS(O))))  &caps_word  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT
-&cc_wrap  &cc_handoff  &td_num  &kp LG(LA(LC(LS(D))))  &kp LG(LA(LC(LS(C))))  &kp INS  &kp HOME  &kp PG_DN  &kp PG_UP  &kp END
+&kp LG(LA(LC(LS(W))))  &kp LG(LA(LC(LS(X))))  &td_num  &kp LG(LA(LC(LS(D))))  &kp LG(LA(LC(LS(C))))  &kp INS  &kp HOME  &kp PG_DN  &kp PG_UP  &kp END
                                  &td_base     &none          &none           &kp RET   &kp BSPC  &kp DEL
             >;
         };

@@ -25,10 +25,19 @@ URLS = [
     # (letter, macOS virtual keycode, url)
     ("D", 2, "http://127.0.0.1:7878/"),  # COS dashboard
 ]
+TEXTS = [
+    # (letter, macOS virtual keycode, text typed without Enter, so a stray press cannot fire into the wrong pane)
+    ("W", 13, "/wrap"),
+    ("X", 7, "/handoff"),
+]
 
 objects, connections, uidata = [], {}, {}
 ACTIONS = [(l, k, "alfred.workflow.action.launchfiles", 1, {"paths": [p], "toggle": True}) for l, k, p in APPS] + [
     (l, k, "alfred.workflow.action.openurl", 1, {"openwith": "", "plusspaces": False, "url": u, "utf8": True}) for l, k, u in URLS]
+ACTIONS += [(l, k, "alfred.workflow.action.script", 2, {
+    "concurrent": False, "escaping": 102, "scriptargtype": 1, "scriptfile": "", "type": 0,
+    # sleep lets the keyboard release the Hyper modifiers, or the typed letters would act as shortcuts
+    "script": f"sleep 0.3; osascript -e 'tell application \"System Events\" to keystroke \"{t}\"'"}) for l, k, t in TEXTS]
 for i, (letter, keycode, action_type, action_version, action_config) in enumerate(ACTIONS):
     trigger, action = str(uuid.uuid5(uuid.NAMESPACE_URL, f"trigger-{letter}")).upper(), str(uuid.uuid5(uuid.NAMESPACE_URL, f"action-{letter}")).upper()
     objects.append({
@@ -48,7 +57,7 @@ info = {
     "bundleid": "com.mharlin.piantor-hyper-launchers", "name": "Piantor Hyper Launchers",
     "createdby": "Mharlin", "category": "Productivity", "disabled": False, "webaddress": "",
     "description": "Hyper+letter launches or toggles an app, sent by the Piantor Nav layer",
-    "readme": "Hyper = Cmd+Opt+Ctrl+Shift. S Slack, H Herdr, V VS Code, G Gemini, Z Zen, O Obsidian, C Claude. Same key hides the app again. D opens the COS dashboard.",
+    "readme": "Hyper = Cmd+Opt+Ctrl+Shift. S Slack, H Herdr, V VS Code, G Gemini, Z Zen, O Obsidian, C Claude. Same key hides the app again. D opens the COS dashboard. W types /wrap, X types /handoff.",
     "connections": connections, "objects": objects, "uidata": uidata, "variables": {}, "variablesdontexport": [],
 }
 

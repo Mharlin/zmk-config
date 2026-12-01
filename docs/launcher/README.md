@@ -1,6 +1,6 @@
 # App launcher chords
 
-Nav layer (hold the Space thumb) sends one plain Hyper chord per app. Hyper = Cmd+Opt+Ctrl+Shift, `LG(LA(LC(LS(<letter>))))` in ZMK. The Mac acts on the chord.
+Nav layer (hold the Space thumb) sends one plain Hyper chord per action (apps, the COS URL, and typed text for `/wrap` and `/handoff`). Hyper = Cmd+Opt+Ctrl+Shift, `LG(LA(LC(LS(<letter>))))` in ZMK. The Mac acts on the chord.
 
 | Nav key position | App | Chord |
 | --- | --- | --- |
@@ -12,6 +12,8 @@ Nav layer (hold the Space thumb) sends one plain Hyper chord per app. Hyper = Cm
 | G-position | Obsidian | Hyper+O |
 | V-position | Claude | Hyper+C |
 | D-position | COS dashboard (opens http://127.0.0.1:7878/) | Hyper+D |
+| Z-position | Types `/wrap` (no Enter) | Hyper+W |
+| X-position | Types `/handoff` (no Enter) | Hyper+X |
 
 ## Which tool owns the chords: Alfred
 
