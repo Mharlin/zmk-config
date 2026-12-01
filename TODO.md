@@ -6,7 +6,7 @@ Ideas and things to implement for the Piantor Pro BT keymap. Plain checklist, ne
 
 Goal: change key bindings over USB with [ZMK Studio](https://zmk.studio), with no rebuild, no Bluetooth and no reflash for every tweak.
 
-- [ ] Flash the latest build (GitHub Actions run 46372199009, all green) from a computer that allows USB drives. Left half first, then right. See "Flashing" in `AGENTS.md`.
+- [ ] Flash the latest build (GitHub Actions run 46642144295, all green, includes the Nav /wrap, /handoff and Hyper+D changes) from a computer that allows USB drives. Left half first, then right. See "Flashing" in `AGENTS.md`.
 - [ ] If pairing misbehaves, flash `*_settings_reset.uf2` to both halves first.
 - [ ] Connect the left half over USB, unlock Studio (Esc thumb + W-position key on the Media layer), open Studio and confirm the keymap loads.
 - [ ] Rebind one key in Studio and confirm it survives a power cycle.
