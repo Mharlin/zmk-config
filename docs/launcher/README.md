@@ -21,9 +21,12 @@ Do not enable both. Karabiner grabs the key before Alfred sees it, so with both 
 ## Files
 
 - `Piantor-Hyper-Launchers.alfredworkflow`: standalone export, only needed to set Alfred up on another Mac. Built by `scripts/build_alfred_workflow.py`.
-- `python3 scripts/build_alfred_workflow.py --install` writes the workflow straight into Alfred's workflows folder (`~/.config/alfred/Alfred.alfredpreferences/workflows/`, the sync folder), then `osascript -e 'tell application id "com.runningwithcrayons.Alfred" to reload workflow "com.mharlin.piantor-hyper-launchers"'` reloads it. Changing an app means editing `APPS` in that script and re-running, with no manual import. Installed 2026-12-01.
+- `python3 scripts/build_alfred_workflow.py --install` writes the workflow straight into Alfred's workflows folder (`~/.config/alfred/Alfred.alfredpreferences/workflows/`, the sync folder), then `osascript -e 'tell application id "com.runningwithcrayons.Alfred" to reload workflow "com.mharlin.piantor-hyper-launchers"'` reloads it. Changing an app means editing `APPS` in that script and re-running, with no manual import. Installed 2026-12-01, all 7 chords confirmed working on the keyboard.
 - `karabiner-launcher.json`: Karabiner fallback, passes `karabiner_cli --lint-complex-modifications`. Not installed.
-- The hotkey and "toggle" plist keys were written from the workflow format, not exported from Alfred. Alfred loads the workflow by its bundle id, but no chord has been pressed on a real keyboard yet. If one does nothing, open the workflow in Alfred, fix it, and re-export.
+
+## On another Mac
+
+Tell the agent "install the Alfred launcher workflow". In a clone of this repo it runs `python3 scripts/build_alfred_workflow.py --install` (needs the Alfred Powerpack and Alfred running). The script finds Alfred's sync folder, writes the workflow there, warns if an app is not at its expected path, and reloads Alfred. Fix a warned path in `APPS` and re-run. The keyboard side needs nothing, the chords come from the keyboard itself.
 
 ## Conflict check against the existing Karabiner config
 

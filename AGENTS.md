@@ -48,6 +48,16 @@ Flashing needs USB (the bootloader is a USB drive; no flashing over Bluetooth).
 - ZMK Studio unlock is the W-position key on the Media layer. Studio is only enabled on the left half build (`snippet: studio-rpc-usb-uart` in `build.yaml`).
 - Tap-dance layer-lock keys: single tap does nothing, double tap = `&to <layer>`. A lock only sticks when it targets a different layer than the one held with a thumb (ZMK v0.3: `&to` and `&mo` share one on/off bit per layer, so releasing the thumb switches the lock off). Never put a `td_X` for layer X on layer X. Fun has no lock.
 
+## Runbook: flash a new build and re-apply Studio state
+1. `git pull`, then `gh run list -R Mharlin/zmk-config --limit 1` for the latest green run, `gh run download <id> -R Mharlin/zmk-config` for the `.uf2` files.
+2. Flash the left half only (see Flashing above). Right half only for pairing or board-level changes.
+3. Studio (or the CLI) `core reset-settings`, i.e. "Restore Stock Settings", once. The keyboard now runs the repo keymap, which mirrors the last Studio state, so nothing usually needs re-applying.
+4. Check: unlock (Esc thumb + W-position key on the Media layer), plug the left half in, `zmk-studio-cli -p /dev/cu.usbmodem* keymap get-keymap` and diff against `docs/studio-keymap-dump.txt`. Re-apply any difference with `set-layer-binding` then `save-changes` (see Studio section for the encoding), and refresh the dump.
+5. Press each Nav launcher key once to confirm the app opens.
+
+## Runbook: Alfred launcher on another Mac
+Ask the agent "install the Alfred launcher workflow". It runs, in a clone of this repo: `python3 scripts/build_alfred_workflow.py --install`. That writes the workflow into Alfred's sync folder (read from `defaults read com.runningwithcrayons.Alfred-Preferences syncfolder`), warns about any app missing at its path, and reloads Alfred. Needs the Alfred Powerpack and Alfred running. To change an app, edit `APPS` in that script and re-run it. Without a repo clone, double-click `docs/launcher/Piantor-Hyper-Launchers.alfredworkflow`. Details: `docs/launcher/README.md`.
+
 ## Studio is the master for bindings (decided 2026-12-01)
 - The user makes all edits through the agent, even Studio ones. The keyboard (left half, flash settings) holds the Studio state, this repo mirrors it.
 - Studio has no export. Mirroring = the user says what changed, or the agent reads it with `zmk-studio-cli` (https://github.com/electronicmaterialsoffice/zmk-studio-cli, MIT, Python, USB only) with the left half plugged into this computer: `get-keymap`, `set-layer-binding`, `save-changes`. Works on this hardware (2026-12-01): port `/dev/cu.usbmodem2101`, `core get-lock-state` must say UNLOCKED. Quirks: `set-layer-binding` needs `param2` (pass `0`), Base is layer id 0 and Nav is 1, a plain `&kp` is behavior 9 with `param1 = 0x07 << 16 | usage | mods << 24` (Hyper = `0x0F`), and `save-changes` persists. Install in a venv from a clone, `uv pip install -e`. Last dump of the keyboard: `docs/studio-keymap-dump.txt`.

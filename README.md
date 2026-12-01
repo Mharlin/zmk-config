@@ -15,7 +15,7 @@
 - Two reserved layers (`extra_layer_1`, `extra_layer_2`) are built in so Studio can add layers without a reflash.
 
 ## Studio and the repo
-The Studio state (stored on the left half) is the master for key bindings and the repo keymap mirrors it. Studio has no export, so the mirror is updated by hand or with the [zmk-studio-cli](https://github.com/electronicmaterialsoffice/zmk-studio-cli) over USB (`keymap get-keymap`, `set-layer-binding`, `save-changes`). Edits to the `.keymap` file are ignored by a keyboard that already holds Studio state until "Restore Stock Settings" is run. Flash only for new behaviors, macros or timings, then restore stock settings once and re-apply the Studio edits. Workflow details: `AGENTS.md`.
+The Studio state (stored on the left half) is the master for key bindings and the repo keymap mirrors it. Studio has no export, so the mirror is updated by hand or with the [zmk-studio-cli](https://github.com/electronicmaterialsoffice/zmk-studio-cli) over USB (`keymap get-keymap`, `set-layer-binding`, `save-changes`). Edits to the `.keymap` file are ignored by a keyboard that already holds Studio state until "Restore Stock Settings" is run. Flash only for new behaviors, macros or timings, then restore stock settings once and re-apply the Studio edits. Workflow details and the flash and Alfred-on-another-Mac runbooks: `AGENTS.md`.
 
 ## Layout
 ![Keymap, all layers](docs/layout.png)

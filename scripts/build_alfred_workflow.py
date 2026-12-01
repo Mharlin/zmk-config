@@ -4,6 +4,7 @@
 --install also writes the workflow straight into Alfred's workflows folder, so edits here need no manual import.
 """
 import plistlib
+import subprocess
 import sys
 import uuid
 import zipfile
@@ -52,9 +53,15 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
 print(out)
 
 if "--install" in sys.argv:
-    # Alfred sync folder: defaults read com.runningwithcrayons.Alfred-Preferences syncfolder
-    workflows = Path.home() / ".config/alfred/Alfred.alfredpreferences/workflows"
-    folder = workflows / ("user.workflow." + str(uuid.uuid5(uuid.NAMESPACE_URL, info["bundleid"])).upper())
+    for _, _, app in APPS:
+        if not Path(app).exists():
+            print("warning: missing app", app)
+    sync = subprocess.run(["defaults", "read", "com.runningwithcrayons.Alfred-Preferences", "syncfolder"],
+                          capture_output=True, text=True).stdout.strip()
+    prefs = Path(sync).expanduser() if sync else Path.home() / "Library/Application Support/Alfred"
+    folder = prefs / "Alfred.alfredpreferences/workflows" / (
+        "user.workflow." + str(uuid.uuid5(uuid.NAMESPACE_URL, info["bundleid"])).upper())
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "info.plist").write_bytes(plistlib.dumps(info))
     print(folder)
+    subprocess.run(["osascript", "-e", 'tell application id "com.runningwithcrayons.Alfred" to reload workflow "%s"' % info["bundleid"]])

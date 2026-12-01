@@ -51,8 +51,8 @@ Current Nav layer (hold the left-middle thumb, Space). Proposal column is a sugg
 
 Done: the 7 Nav launcher keys are plain `&kp LG(LA(LC(LS(<letter>))))` Hyper chords in the keymap, the `app_*` macros are removed, and `docs/launcher/` holds the Alfred workflow (the pick, Powerpack is licensed) and a Karabiner fallback. Chords and conflict check: `docs/launcher/README.md`.
 
-- [x] Alfred workflow installed straight into Alfred's sync folder (`scripts/build_alfred_workflow.py --install`). [ ] Check one chord opens its app and the same chord hides it again. Do not also enable the Karabiner file.
-- [x] Nav keys rebound to the Hyper chords with `zmk-studio-cli` and saved (2026-12-01). [ ] Press each Nav key once and confirm the app opens.
+- [x] Alfred workflow installed straight into Alfred's sync folder (`scripts/build_alfred_workflow.py --install`). Chords confirmed working. Do not also enable the Karabiner file.
+- [x] Nav keys rebound to the Hyper chords with `zmk-studio-cli` and saved (2026-12-01). Confirmed working.
 - [ ] After the next flash and Restore Stock Settings, confirm the keymap's chords are what the keyboard holds.
 
 ## Ideas
