@@ -22,6 +22,8 @@ What Studio can and cannot do (from the [ZMK Studio docs](https://zmk.dev/docs/f
 Caveats to know before relying on it:
 
 - After the first Studio change, edits to `config/piantor_pro_bt_5col.keymap` are ignored by the keyboard until "Restore Stock Settings" is run in Studio. Pick one source of truth per change, Studio for quick binding tweaks, keymap for anything structural, and restore settings before flashing a keymap change.
+- Decided 2026-12-01: Studio is the master for bindings, the repo mirrors it, and the agent does all edits (see "Studio is the master for bindings" in `AGENTS.md`).
+- [ ] Plug the left half into this computer over USB, find the serial port (`ls /dev/cu.usbmodem*`), try `zmk-studio-cli` `get-keymap` and store the dump in the repo if it works.
 - Studio is built into the left half only, so USB must go to the left half.
 - Studio over Bluetooth only works with the Linux web app or the native apps. On macOS use USB (Chrome/Edge web app or the native macOS app).
 - If the keyboard is connected over USB and Bluetooth at once, set the output to USB (`&out OUT_USB`) while using Studio.
@@ -35,7 +37,7 @@ Current Nav layer (hold the left-middle thumb, Space). Proposal column is a sugg
 | Left top row | Slack, Herdr, VS Code, IntelliJ launcher macros (Zen is in the inner column) | Keep the keys, change how they launch (item 3) |
 | Left inner column | Zen (top), Logseq (home), Claude (bottom) launcher macros | Keep the keys, same change as above |
 | Left home row | GUI, Alt, Ctrl, Shift as plain held modifiers | Keep. Note they are plain `&kp`, not sticky, despite older notes |
-| Left bottom row | `td_base`, `td_num`, `td_nav` layer-lock double-taps | Keep, check that all three are actually used |
+| Left bottom row | `td_base`, `td_num` layer-lock double-taps (the D-position `td_nav` self-lock was removed, it could not work) | Keep, check both are actually used |
 | Left thumbs | all `&none` | Candidate slots for Esc, Tab or Cmd+Tab |
 | Right top row | Redo, Paste, Copy, Cut, Undo | Keep. The same five keys are duplicated on the Mouse, Button and Media layers, so remove them there if the slots are needed |
 | Right home row | Left, Down, Up, Right, Caps Word | Keep arrows. Check Caps Word is used on Nav |

@@ -11,6 +11,11 @@
 - Double-tap Del sends F13 (map F13 to Fn in Karabiner-Elements).
 - Bootloader (no reset button needed): hold the Esc thumb (Media layer), then press the Q-position key to flash the left half or the M-position key to flash the right half. It resets the half the key sits on, so use the matching half's key.
 - ZMK Studio (change key bindings without rebuilding, not yet tested on hardware): the left half is built with the `studio-rpc-usb-uart` snippet. Connect the left half over USB, hold the Esc thumb and press the W-position key (Media layer) to unlock, then open [zmk.studio](https://zmk.studio). Studio can only rebind a key to a behavior that already exists in the firmware, so it cannot change what a macro types.
+- Layer locks: double-tap a lock key on a layer you reach by holding a different thumb (hold the Backspace thumb, double-tap the comma-position key, to lock Nav). A lock key on the layer being held undoes itself when the thumb is released (ZMK v0.3 shares one on/off state per layer), so those keys are `&none`. Fun has no lock.
+- Two reserved layers (`extra_layer_1`, `extra_layer_2`) are built in so Studio can add layers without a reflash.
+
+## Studio and the repo
+The Studio state (stored on the left half) is the master for key bindings and the repo keymap mirrors it. Studio has no export, so the mirror is updated by hand or with the [zmk-studio-cli](https://github.com/electronicmaterialsoffice/zmk-studio-cli) over USB (`keymap get-keymap`, `set-layer-binding`, `save-changes`). Edits to the `.keymap` file are ignored by a keyboard that already holds Studio state until "Restore Stock Settings" is run. Flash only for new behaviors, macros or timings, then restore stock settings once and re-apply the Studio edits. Workflow details: `AGENTS.md`.
 
 ## Layout
 ![Keymap, all layers](docs/layout.png)

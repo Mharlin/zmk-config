@@ -229,7 +229,7 @@
             bindings = <
 &app_slack  &app_herdr  &app_vscode  &app_intellij  &app_zen  SC_REDO  SC_PASTE  SC_COPY  SC_CUT  SC_UNDO
 &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &app_logseq  &caps_word  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT
-&none  &td_base  &td_num  &td_nav  &app_claude  &kp INS  &kp HOME  &kp PG_DN  &kp PG_UP  &kp END
+&none  &td_base  &td_num  &none  &app_claude  &kp INS  &kp HOME  &kp PG_DN  &kp PG_UP  &kp END
                                  &none        &none          &none           &kp RET   &kp BSPC  &kp DEL
             >;
         };
@@ -239,7 +239,7 @@
             bindings = <
 &none  &none  &none  &td_base  &none  SC_REDO  SC_PASTE  SC_COPY  SC_CUT  SC_UNDO
 &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &none  &none  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT
-&none  &kp RALT  &td_sym  &td_mouse  &none  &none  &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT
+&none  &kp RALT  &td_sym  &none  &none  &none  &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT
                             &none      &none      &none     &mkp MB2 &mkp MB1         &mkp MB3
             >;
         };
@@ -259,7 +259,7 @@ SC_UNDO  SC_CUT  SC_COPY  SC_PASTE  SC_REDO  SC_REDO  SC_PASTE  SC_COPY  SC_CUT 
             bindings = <
 &kp LBKT  &kp N7  &kp N8  &kp N9  &kp RBKT  &none  &td_base  &kp LA(A)  &a_um_mm  &o_um_mm
 &kp SEMI  &kp N4  &kp N5  &hml LSHFT N6  &kp EQUAL  &none  &kp LSHFT  &kp LCTRL  &sk RALT  &kp LGUI
-&kp GRAVE  &kp N1  &kp N2  &kp N3  &kp BSLH  &none  &td_num  &td_nav  &kp RALT  &none
+&kp GRAVE  &kp N1  &kp N2  &kp N3  &kp BSLH  &none  &none  &td_nav  &kp RALT  &none
                              &kp DOT     &kp N0            &kp MINUS  &none  &none     &none
             >;
         };
@@ -269,7 +269,7 @@ SC_UNDO  SC_CUT  SC_COPY  SC_PASTE  SC_REDO  SC_REDO  SC_PASTE  SC_COPY  SC_CUT 
             bindings = <
 &kp LBRC  &kp AMPS  &kp STAR  &kp LPAR  &kp RBRC  &none  &td_base  &none  &none  &none
 &kp COLON  &kp DLLR  &kp PRCNT  &kp CARET  &kp PLUS  &none  &kp LSHFT  &none  &none  &none
-&kp TILDE  &kp EXCL  &kp AT  &kp HASH  &kp PIPE  &none  &td_sym  &td_mouse  &kp RALT  &none
+&kp TILDE  &kp EXCL  &kp AT  &kp HASH  &kp PIPE  &none  &none  &td_mouse  &kp RALT  &none
                              &kp LPAR   &kp RPAR   &kp UNDER   &none  &none     &none
             >;
         };
@@ -279,7 +279,7 @@ SC_UNDO  SC_CUT  SC_COPY  SC_PASTE  SC_REDO  SC_REDO  SC_PASTE  SC_COPY  SC_CUT 
             bindings = <
 &kp F12  &kp F7  &kp F8  &kp F9  &kp PSCRN  &bt BT_SEL 0  &td_base  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3
 &kp F11  &kp F4  &kp F5  &kp F6  &kp SLCK  &bt BT_CLR  &kp LSHFT  &kp LCTRL  &kp LALT  &kp LGUI
-&kp F10  &kp F1  &kp F2  &kp F3  &kp PAUSE_BREAK  &none  &td_fun  &td_media  &kp RALT  &none
+&kp F10  &kp F1  &kp F2  &kp F3  &kp PAUSE_BREAK  &none  &none  &td_media  &kp RALT  &none
                                 &kp K_APP  &kp SPACE  &kp TAB  &none  &none  &none
             >;
         };
@@ -292,6 +292,14 @@ SC_UNDO  SC_CUT  SC_COPY  SC_PASTE  SC_REDO  SC_REDO  SC_PASTE  SC_COPY  SC_CUT 
 &none  &kp RALT  &td_sym  &td_mouse  &none  &none  &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT
                             &none      &none      &none     &mkp MB2 &mkp MB1         &kp C_MUTE
             >;
+        };
+
+        // Spare slots so ZMK Studio can add layers without a reflash
+        extra_layer_1 {
+            status = "reserved";
+        };
+        extra_layer_2 {
+            status = "reserved";
         };
     };
 };

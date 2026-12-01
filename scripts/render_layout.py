@@ -101,7 +101,8 @@ def tokens(body):
 
 
 def where(pos):
-    base = layers[0]["keys"][pos]["tap"]
+    base = {",": "comma", ".": "dot", "/": "slash", "'": "apostrophe"}.get(
+        layers[0]["keys"][pos]["tap"], layers[0]["keys"][pos]["tap"])
     return "%s thumb" % base if pos >= 30 else "%s-position key" % base
 
 

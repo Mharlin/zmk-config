@@ -47,6 +47,14 @@ Flashing needs USB (the bootloader is a USB drive; no flashing over Bluetooth).
 - `TODO.md` holds open ideas and tasks. Tick or remove items there when done.
 - After a keymap change, regenerate `docs/layout.html` with `python3 scripts/render_layout.py` and refresh `docs/layout.png` with `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --force-device-scale-factor=1 --screenshot=docs/layout.png --window-size=1000,4200 file://$PWD/docs/layout.html`.
 - ZMK Studio unlock is the W-position key on the Media layer. Studio is only enabled on the left half build (`snippet: studio-rpc-usb-uart` in `build.yaml`).
-- Tap-dance layer-lock keys: single tap does nothing, double tap = `&to <layer>`.
+- Tap-dance layer-lock keys: single tap does nothing, double tap = `&to <layer>`. A lock only sticks when it targets a different layer than the one held with a thumb (ZMK v0.3: `&to` and `&mo` share one on/off bit per layer, so releasing the thumb switches the lock off). Never put a `td_X` for layer X on layer X. Fun has no lock.
+
+## Studio is the master for bindings (decided 2026-12-01)
+- The user makes all edits through the agent, even Studio ones. The keyboard (left half, flash settings) holds the Studio state, this repo mirrors it.
+- Studio has no export. Mirroring = the user says what changed, or the agent reads it with `zmk-studio-cli` (https://github.com/electronicmaterialsoffice/zmk-studio-cli, MIT, Python, USB only) with the left half plugged into this computer: `get-keymap`, `set-layer-binding`, `save-changes`. Not yet tried on this hardware, check `ls /dev/cu.usbmodem*` first.
+- Studio can only point a key at a behavior already in the firmware. Macro text, tap-dance and hold-tap settings and timings, and the layer count (2 reserved layers `extra_layer_1/2`) need a keymap change, a CI build and a flash.
+- A keyboard that holds Studio state ignores `.keymap` edits until "Restore Stock Settings" in Studio. After flashing a keymap change: restore stock settings once, then re-apply the Studio edits. Plain `.uf2` flashes keep Studio state, `*_settings_reset.uf2` wipes it.
+- Only the left half needs flashing for keymap changes (it is the central and holds all layers and behaviors). Flash the right half only for pairing or board-level changes.
+- Whenever a Studio edit is mirrored, regenerate `docs/layout.html` and `docs/layout.png`.
 - Always name a key position by the letter it has on the Base layer (e.g. "the H-position key", "the Space thumb"), never by row/column counting or a numeric index. `scripts/render_layout.py` follows the same rule.
 - Don't commit `*.uf2` (gitignored by the template).
