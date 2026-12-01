@@ -165,50 +165,6 @@
                        <&macro_tap &kp LS(O)>,
                        <&macro_press &kp LSHFT>;
         };
-
-        // App launchers: Cmd+Space (Spotlight/Raycast), wait, type name, Enter
-        app_vscode: app_vscode {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&macro_tap &kp LG(SPACE)>, <&macro_wait_time 200>,
-                       <&macro_tap &kp V &kp S &kp C &kp RET>;
-        };
-        app_intellij: app_intellij {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&macro_tap &kp LG(SPACE)>, <&macro_wait_time 200>,
-                       <&macro_tap &kp I &kp N &kp T &kp E &kp L &kp L &kp I &kp J &kp RET>;
-        };
-        app_zen: app_zen {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&macro_tap &kp LG(SPACE)>, <&macro_wait_time 200>,
-                       <&macro_tap &kp Z &kp E &kp N &kp RET>;
-        };
-        app_herdr: app_herdr {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&macro_tap &kp LG(SPACE)>, <&macro_wait_time 200>,
-                       <&macro_tap &kp H &kp E &kp R &kp D &kp R &kp RET>;
-        };
-        app_slack: app_slack {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&macro_tap &kp LG(SPACE)>, <&macro_wait_time 200>,
-                       <&macro_tap &kp S &kp L &kp A &kp C &kp K &kp RET>;
-        };
-        app_logseq: app_logseq {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&macro_tap &kp LG(SPACE)>, <&macro_wait_time 200>,
-                       <&macro_tap &kp L &kp O &kp G &kp S &kp E &kp Q &kp RET>;
-        };
-        app_claude: app_claude {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&macro_tap &kp LG(SPACE)>, <&macro_wait_time 200>,
-                       <&macro_tap &kp C &kp L &kp A &kp U &kp D &kp E &kp RET>;
-        };
     };
 
     keymap {
@@ -227,9 +183,9 @@
         nav_layer {
             display-name = "Nav";
             bindings = <
-&app_slack  &app_herdr  &app_vscode  &app_intellij  &app_zen  SC_REDO  SC_PASTE  SC_COPY  SC_CUT  SC_UNDO
-&kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &app_logseq  &caps_word  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT
-&none  &td_base  &td_num  &none  &app_claude  &kp INS  &kp HOME  &kp PG_DN  &kp PG_UP  &kp END
+&kp LG(LA(LC(LS(S))))  &kp LG(LA(LC(LS(H))))  &kp LG(LA(LC(LS(V))))  &kp LG(LA(LC(LS(I))))  &kp LG(LA(LC(LS(Z))))  SC_REDO  SC_PASTE  SC_COPY  SC_CUT  SC_UNDO
+&kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &kp LG(LA(LC(LS(L))))  &caps_word  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT
+&none  &td_base  &td_num  &none  &kp LG(LA(LC(LS(C))))  &kp INS  &kp HOME  &kp PG_DN  &kp PG_UP  &kp END
                                  &none        &none          &none           &kp RET   &kp BSPC  &kp DEL
             >;
         };

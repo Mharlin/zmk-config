@@ -37,9 +37,8 @@ Flashing needs USB (the bootloader is a USB drive; no flashing over Bluetooth).
 - Å/Ä/Ö on the Num layer (macOS Option+U dead key; shifted variants release shift first)
 - Double-tap Del sends F13 (Karabiner maps F13 -> Fn); hold Del = Fun layer
 - Mouse move/scroll/click keys (`CONFIG_ZMK_POINTING=y`)
-- App launcher macros on the Nav layer (Cmd+Space, wait 200 ms, type name, Enter)
+- App launcher keys on the Nav layer send Hyper chords (see `docs/launcher/`), check the Alfred workflow is imported and each chord opens its app
 - ZMK Studio: unlock key (Media layer, W position) and connecting over USB to the left half
-- Herdr launcher key on the Nav layer (types `herdr`, replaced the Ghostty key)
 - Bluetooth profiles: Fun layer, top row of right half (BT 1-4); M-position on the middle row clears the current profile
 
 ## Conventions

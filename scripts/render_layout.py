@@ -33,6 +33,7 @@ TD = {"td_base": "Base", "td_num": "Num", "td_nav": "Nav", "td_sym": "Sym", "td_
 
 
 TD_KEYS = {"&" + k for k in TD}
+HYPER = {"S": "Slack", "H": "Herdr", "V": "VS Code", "I": "IntelliJ", "Z": "Zen", "L": "Logseq", "C": "Claude"}
 
 
 def kp(name):
@@ -52,6 +53,9 @@ def label(b):
     if name == "&none":
         return ("", "", "none")
     if name == "&kp":
+        m = re.fullmatch(r"LG\(LA\(LC\(LS\((\w)\)\)\)\)", p[0])
+        if m:
+            return (HYPER[m.group(1)], "✦" + m.group(1), "app")
         return (kp(p[0]), "", "key")
     if name in ("&hml", "&hmr"):
         return (kp(p[1]), MODS[p[0]], "mod")
@@ -83,8 +87,6 @@ def label(b):
         return ("Ä", "", "key")
     if name == "&o_um_mm":
         return ("Ö", "", "key")
-    if name.startswith("&app_"):
-        return (name[5:].title(), "launcher", "app")
     return (name, "", "key")
 
 

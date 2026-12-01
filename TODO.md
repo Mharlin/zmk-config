@@ -34,8 +34,8 @@ Current Nav layer (hold the left-middle thumb, Space). Proposal column is a sugg
 
 | Key group | Current | Proposal |
 | --- | --- | --- |
-| Left top row | Slack, Herdr, VS Code, IntelliJ launcher macros (Zen is in the inner column) | Keep the keys, change how they launch (item 3) |
-| Left inner column | Zen (top), Logseq (home), Claude (bottom) launcher macros | Keep the keys, same change as above |
+| Left top row | Slack, Herdr, VS Code, IntelliJ launcher chords (Zen is in the inner column) | Keep, now Hyper chords (item 3) |
+| Left inner column | Zen (top), Logseq (home), Claude (bottom) launcher chords | Keep, same |
 | Left home row | GUI, Alt, Ctrl, Shift as plain held modifiers | Keep. Note they are plain `&kp`, not sticky, despite older notes |
 | Left bottom row | `td_base`, `td_num` layer-lock double-taps (the D-position `td_nav` self-lock was removed, it could not work) | Keep, check both are actually used |
 | Left thumbs | all `&none` | Candidate slots for Esc, Tab or Cmd+Tab |
@@ -46,32 +46,14 @@ Current Nav layer (hold the left-middle thumb, Space). Proposal column is a sugg
 
 - [ ] Decide keep, change or remove for each row above.
 - [ ] Missing shortcuts worth considering: word jump (Alt+Left/Right), line start/end (Cmd+Left/Right), Cmd+Tab app switcher, Cmd+` window cycling, tab switching (Ctrl+Tab), screenshot.
-- [ ] The keymap comment above the `app_*` macros says "Spotlight/Raycast", the launcher is Alfred. Fix when the keymap is next edited.
 
-## 3. Better way to launch apps than typing into Alfred
+## 3. Launch apps with Hyper chords (config done, live Mac config pending)
 
-Today each launcher key presses Cmd+Space, waits 200 ms, types the app name and presses Enter. Downsides: depends on a fixed delay, breaks if Alfred is slow or its hotkey changes, changing a name needs a firmware rebuild, and the typed text cannot be changed in Studio.
+Done: the 7 Nav launcher keys are plain `&kp LG(LA(LC(LS(<letter>))))` Hyper chords in the keymap, the `app_*` macros are removed, and `docs/launcher/` holds the Alfred workflow (the pick, Powerpack is licensed) and a Karabiner fallback. Chords and conflict check: `docs/launcher/README.md`.
 
-Recommendation: send one unique chord per app with a plain `&kp`, and let the Mac act on the chord.
-
-- Use a Hyper chord (Cmd+Opt+Ctrl+Shift+letter, `LG(LA(LC(LS(S))))` in ZMK) per app. No app binds it, and Alfred accepts it as a hotkey.
-- F14-F19 chords also work for Karabiner, but F13-F19 as Alfred hotkeys are not verified, so Hyper is the safer default.
-- Because each key becomes a plain `&kp`, Studio can rebind it (a typing macro cannot be edited in Studio, a `&kp` can), and the 200 ms wait and typed text go away.
-
-Two ways to act on the chord:
-
-| Option | How | Pros | Cons |
-| --- | --- | --- | --- |
-| A. Alfred workflow | One workflow, per app a Hotkey trigger connected to a Launch Apps/Files action ([Alfred help](https://www.alfredapp.com/help/workflows/getting-started/hotkey-to-action-to-notification/)). The action has a "Toggle visibility for apps" option, so the same key can hide the app again | Global hotkey, no Alfred window shown first, toggle show/hide | Needs the Alfred Powerpack, config lives in Alfred outside this repo |
-| B. Karabiner-Elements | One rule per chord with `to: [{ "shell_command": "open -a 'Herdr.app'" }]` ([docs](https://karabiner-elements.pqrs.org/docs/json/complex-modifications-manipulator-definition/to/shell-command/)). Karabiner is already used here (F13 to Fn) | No Alfred dependency, plain JSON that can be stored in this repo and linted with `karabiner_cli --lint-complex-modifications` | `open -a` only launches or focuses, no toggle. A second shell command terminates a still-running first one |
-
-Recommended: option A if the Powerpack is installed (toggle visibility is the nicer behaviour), otherwise option B. Option B's JSON can live in this repo, option A's workflow can be exported as an `.alfredworkflow` file and committed the same way.
-
-- [ ] Check the Alfred Powerpack is active on this Mac.
-- [ ] Pick the chord scheme (Hyper + letter) and write the app to chord table here.
-- [ ] Build the Alfred workflow or Karabiner rule file, store the export or JSON in the repo (for example `docs/launcher/`).
-- [ ] Replace the `app_*` macros in the keymap with the chord `&kp` bindings, regenerate `docs/layout.html` and `docs/layout.png` (see `AGENTS.md`), then rebuild and flash.
-- [ ] Remove the unused `app_*` macros from the keymap once the new keys work.
+- [ ] Import `docs/launcher/Piantor-Hyper-Launchers.alfredworkflow` into Alfred, check the 7 hotkeys and "Toggle visibility for apps". Do not also enable the Karabiner file.
+- [ ] Rebind the 7 Nav keys on the keyboard: Studio, or `zmk-studio-cli` with the left half on USB (unlock first). The flash of run 46599285347 is not needed for this, the flashed build has `&kp`.
+- [ ] After the next flash and Restore Stock Settings, confirm the keymap's chords are what the keyboard holds.
 
 ## Ideas
 
