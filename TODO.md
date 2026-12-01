@@ -55,7 +55,7 @@ Done: the 7 Nav launcher keys are plain `&kp LG(LA(LC(LS(<letter>))))` Hyper cho
 - [x] Nav keys rebound to the Hyper chords with `zmk-studio-cli` and saved (2026-12-01). Confirmed working.
 - [ ] After the next flash and Restore Stock Settings, confirm the keymap's chords are what the keyboard holds.
 - [x] Hyper+D (D), Hyper+W (Z) and Hyper+X (X) on Nav, Alfred actions installed, applied to the keyboard through Studio with no flash (bead users-planning-1mp95).
-- [ ] Karabiner check: type `rst` on the Piantor with Karabiner running. `prb` means the Colemak rule double-remaps it, add a `device_unless` for vendor 7504 / product 24926, never `ignore: true`.
+- [x] Karabiner check: `rst` typed on the Piantor came out as `rst` (2026-12-01), no change to Karabiner needed.
 
 ## Ideas
 
