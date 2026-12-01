@@ -48,4 +48,5 @@ Flashing needs USB (the bootloader is a USB drive; no flashing over Bluetooth).
 - After a keymap change, regenerate `docs/layout.html` with `python3 scripts/render_layout.py` and refresh `docs/layout.png` with `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --force-device-scale-factor=1 --screenshot=docs/layout.png --window-size=1000,4200 file://$PWD/docs/layout.html`.
 - ZMK Studio unlock is the W-position key on the Media layer. Studio is only enabled on the left half build (`snippet: studio-rpc-usb-uart` in `build.yaml`).
 - Tap-dance layer-lock keys: single tap does nothing, double tap = `&to <layer>`.
+- Always name a key position by the letter it has on the Base layer (e.g. "the H-position key", "the Space thumb"), never by row/column counting or a numeric index. `scripts/render_layout.py` follows the same rule.
 - Don't commit `*.uf2` (gitignored by the template).

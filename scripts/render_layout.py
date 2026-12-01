@@ -100,22 +100,9 @@ def tokens(body):
     return out
 
 
-ROWS = ["top row", "home row", "bottom row"]
-THUMBS = {30: "left outer thumb", 31: "left middle thumb", 32: "left inner thumb",
-          33: "right inner thumb", 34: "right middle thumb", 35: "right outer thumb"}
-
-
 def where(pos):
-    if pos >= 30:
-        return THUMBS[pos]
-    row, col = divmod(pos, 10)
-    if col < 5:
-        return "left half %s, %s from center" % (ROWS[row], ordinal(5 - col))
-    return "right half %s, %s from center" % (ROWS[row], ordinal(col - 4))
-
-
-def ordinal(n):
-    return {1: "1st", 2: "2nd", 3: "3rd"}.get(n, "%dth" % n)
+    base = layers[0]["keys"][pos]["tap"]
+    return "%s thumb" % base if pos >= 30 else "%s-position key" % base
 
 
 layers = []
@@ -139,7 +126,7 @@ base = raw[0]
 for pos, b in enumerate(base):
     if b[0] in ("&lt", "&del_fn"):
         target = by_name[LAYERS[b[1]]]
-        target["how"].append("Hold %s (%s)" % (label(b)[0], where(pos)))
+        target["how"].append("Hold the %s" % where(pos))
         target["keys"][pos]["held"] = True
 for layer, toks in zip(layers, raw):
     for pos, b in enumerate(toks):
