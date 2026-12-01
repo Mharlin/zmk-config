@@ -11,6 +11,7 @@ Nav layer (hold the Space thumb) sends one plain Hyper chord per app. Hyper = Cm
 | B-position | Zen | Hyper+Z |
 | G-position | Obsidian | Hyper+O |
 | V-position | Claude | Hyper+C |
+| D-position | COS dashboard (opens http://127.0.0.1:7878/) | Hyper+D |
 
 ## Which tool owns the chords: Alfred
 

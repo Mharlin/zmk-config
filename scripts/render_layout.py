@@ -33,7 +33,7 @@ TD = {"td_base": "Base", "td_num": "Num", "td_nav": "Nav", "td_sym": "Sym", "td_
 
 
 TD_KEYS = {"&" + k for k in TD}
-HYPER = {"S": "Slack", "H": "Herdr", "V": "VS Code", "G": "Gemini", "Z": "Zen", "O": "Obsidian", "C": "Claude"}
+HYPER = {"S": "Slack", "H": "Herdr", "V": "VS Code", "G": "Gemini", "Z": "Zen", "O": "Obsidian", "C": "Claude", "D": "COS"}
 
 
 def kp(name):
@@ -87,6 +87,8 @@ def label(b):
         return ("Ä", "", "key")
     if name == "&o_um_mm":
         return ("Ö", "", "key")
+    if name in ("&cc_wrap", "&cc_handoff"):
+        return ("/" + name[4:], "", "key")
     return (name, "", "key")
 
 

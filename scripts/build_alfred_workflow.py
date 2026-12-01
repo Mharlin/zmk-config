@@ -21,9 +21,15 @@ APPS = [
     ("O", 31, "/Applications/Obsidian.app"),
     ("C", 8, "/Applications/Claude.app"),
 ]
+URLS = [
+    # (letter, macOS virtual keycode, url)
+    ("D", 2, "http://127.0.0.1:7878/"),  # COS dashboard
+]
 
 objects, connections, uidata = [], {}, {}
-for i, (letter, keycode, path) in enumerate(APPS):
+ACTIONS = [(l, k, "alfred.workflow.action.launchfiles", 1, {"paths": [p], "toggle": True}) for l, k, p in APPS] + [
+    (l, k, "alfred.workflow.action.openurl", 1, {"openwith": "", "plusspaces": False, "url": u, "utf8": True}) for l, k, u in URLS]
+for i, (letter, keycode, action_type, action_version, action_config) in enumerate(ACTIONS):
     trigger, action = str(uuid.uuid5(uuid.NAMESPACE_URL, f"trigger-{letter}")).upper(), str(uuid.uuid5(uuid.NAMESPACE_URL, f"action-{letter}")).upper()
     objects.append({
         "type": "alfred.workflow.trigger.hotkey", "uid": trigger, "version": 2,
@@ -32,8 +38,7 @@ for i, (letter, keycode, path) in enumerate(APPS):
                    "leftcursor": False, "modsmode": 0, "relatedAppsMode": 0},
     })
     objects.append({
-        "type": "alfred.workflow.action.launchfiles", "uid": action, "version": 1,
-        "config": {"paths": [path], "toggle": True},
+        "type": action_type, "uid": action, "version": action_version, "config": action_config,
     })
     connections[trigger] = [{"destinationuid": action, "modifiers": 0, "modifiersubtext": "", "vitoclose": False}]
     uidata[trigger] = {"xpos": 30, "ypos": 30 + 120 * i}
@@ -43,7 +48,7 @@ info = {
     "bundleid": "com.mharlin.piantor-hyper-launchers", "name": "Piantor Hyper Launchers",
     "createdby": "Mharlin", "category": "Productivity", "disabled": False, "webaddress": "",
     "description": "Hyper+letter launches or toggles an app, sent by the Piantor Nav layer",
-    "readme": "Hyper = Cmd+Opt+Ctrl+Shift. S Slack, H Herdr, V VS Code, G Gemini, Z Zen, O Obsidian, C Claude. Same key hides the app again.",
+    "readme": "Hyper = Cmd+Opt+Ctrl+Shift. S Slack, H Herdr, V VS Code, G Gemini, Z Zen, O Obsidian, C Claude. Same key hides the app again. D opens the COS dashboard.",
     "connections": connections, "objects": objects, "uidata": uidata, "variables": {}, "variablesdontexport": [],
 }
 
