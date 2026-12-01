@@ -23,7 +23,7 @@ Caveats to know before relying on it:
 
 - After the first Studio change, edits to `config/piantor_pro_bt_5col.keymap` are ignored by the keyboard until "Restore Stock Settings" is run in Studio. Pick one source of truth per change, Studio for quick binding tweaks, keymap for anything structural, and restore settings before flashing a keymap change.
 - Decided 2026-12-01: Studio is the master for bindings, the repo mirrors it, and the agent does all edits (see "Studio is the master for bindings" in `AGENTS.md`).
-- [ ] Plug the left half into this computer over USB, find the serial port (`ls /dev/cu.usbmodem*`), try `zmk-studio-cli` `get-keymap` and store the dump in the repo if it works.
+- [x] `zmk-studio-cli get-keymap` works, dump in `docs/studio-keymap-dump.txt`.
 - Studio is built into the left half only, so USB must go to the left half.
 - Studio over Bluetooth only works with the Linux web app or the native apps. On macOS use USB (Chrome/Edge web app or the native macOS app).
 - If the keyboard is connected over USB and Bluetooth at once, set the output to USB (`&out OUT_USB`) while using Studio.
@@ -52,7 +52,7 @@ Current Nav layer (hold the left-middle thumb, Space). Proposal column is a sugg
 Done: the 7 Nav launcher keys are plain `&kp LG(LA(LC(LS(<letter>))))` Hyper chords in the keymap, the `app_*` macros are removed, and `docs/launcher/` holds the Alfred workflow (the pick, Powerpack is licensed) and a Karabiner fallback. Chords and conflict check: `docs/launcher/README.md`.
 
 - [x] Alfred workflow installed straight into Alfred's sync folder (`scripts/build_alfred_workflow.py --install`). [ ] Check one chord opens its app and the same chord hides it again. Do not also enable the Karabiner file.
-- [ ] Rebind the 7 Nav keys on the keyboard: Studio, or `zmk-studio-cli` with the left half on USB (unlock first). The flash of run 46599285347 is not needed for this, the flashed build has `&kp`.
+- [x] Nav keys rebound to the Hyper chords with `zmk-studio-cli` and saved (2026-12-01). [ ] Press each Nav key once and confirm the app opens.
 - [ ] After the next flash and Restore Stock Settings, confirm the keymap's chords are what the keyboard holds.
 
 ## Ideas

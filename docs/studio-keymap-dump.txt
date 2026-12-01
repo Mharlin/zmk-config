@@ -1,0 +1,1227 @@
+<dbg, keymap> layers {
+  name: "Base"
+  bindings {
+    behavior_id: 9
+    param1: 458772
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458778
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458761
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458771
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458757
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458765
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458767
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458776
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458780
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458804
+  }
+  bindings {
+    behavior_id: 12
+    param1: 458979
+    param2: 458756
+  }
+  bindings {
+    behavior_id: 12
+    param1: 458978
+    param2: 458773
+  }
+  bindings {
+    behavior_id: 12
+    param1: 458976
+    param2: 458774
+  }
+  bindings {
+    behavior_id: 12
+    param1: 458977
+    param2: 458775
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458762
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458768
+  }
+  bindings {
+    behavior_id: 13
+    param1: 458977
+    param2: 458769
+  }
+  bindings {
+    behavior_id: 13
+    param1: 458976
+    param2: 458760
+  }
+  bindings {
+    behavior_id: 13
+    param1: 458978
+    param2: 458764
+  }
+  bindings {
+    behavior_id: 13
+    param1: 458979
+    param2: 458770
+  }
+  bindings {
+    behavior_id: 14
+    param1: 3
+    param2: 458781
+  }
+  bindings {
+    behavior_id: 12
+    param1: 458982
+    param2: 458779
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458758
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458759
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458777
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458766
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458763
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458806
+  }
+  bindings {
+    behavior_id: 13
+    param1: 458982
+    param2: 458807
+  }
+  bindings {
+    behavior_id: 14
+    param1: 3
+    param2: 458808
+  }
+  bindings {
+    behavior_id: 14
+    param1: 7
+    param2: 458793
+  }
+  bindings {
+    behavior_id: 14
+    param1: 1
+    param2: 458796
+  }
+  bindings {
+    behavior_id: 14
+    param1: 2
+    param2: 458795
+  }
+  bindings {
+    behavior_id: 14
+    param1: 5
+    param2: 458792
+  }
+  bindings {
+    behavior_id: 41
+    param1: 4
+    param2: 458794
+  }
+  bindings {
+    behavior_id: 11
+    param1: 6
+    param2: 458828
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+}
+layers {
+  id: 1
+  name: "Nav"
+  bindings {
+    behavior_id: 9
+    param1: 252117014
+  }
+  bindings {
+    behavior_id: 9
+    param1: 252117003
+  }
+  bindings {
+    behavior_id: 9
+    param1: 252117017
+  }
+  bindings {
+    behavior_id: 9
+    param1: 252117002
+  }
+  bindings {
+    behavior_id: 9
+    param1: 252117021
+  }
+  bindings {
+    behavior_id: 9
+    param1: 168230941
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676505
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676486
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676507
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676509
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458979
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458978
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458976
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458977
+  }
+  bindings {
+    behavior_id: 9
+    param1: 252117010
+  }
+  bindings {
+    behavior_id: 23
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458832
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458833
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458834
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458831
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 17
+  }
+  bindings {
+    behavior_id: 25
+  }
+  bindings {
+    behavior_id: 24
+  }
+  bindings {
+    behavior_id: 9
+    param1: 252116998
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458825
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458826
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458830
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458827
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458829
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458792
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458794
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458828
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+}
+layers {
+  id: 2
+  name: "Mouse"
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 17
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 9
+    param1: 168230941
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676505
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676486
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676507
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676509
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458979
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458978
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458976
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458977
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 2
+    param1: 4255645696
+  }
+  bindings {
+    behavior_id: 2
+    param1: 600
+  }
+  bindings {
+    behavior_id: 2
+    param1: 64936
+  }
+  bindings {
+    behavior_id: 2
+    param1: 39321600
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458982
+  }
+  bindings {
+    behavior_id: 22
+  }
+  bindings {
+    behavior_id: 21
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 3
+    param1: 4294311936
+  }
+  bindings {
+    behavior_id: 3
+    param1: 65526
+  }
+  bindings {
+    behavior_id: 3
+    param1: 10
+  }
+  bindings {
+    behavior_id: 3
+    param1: 655360
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 1
+    param1: 2
+  }
+  bindings {
+    behavior_id: 1
+    param1: 1
+  }
+  bindings {
+    behavior_id: 1
+    param1: 4
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+}
+layers {
+  id: 3
+  name: "Button"
+  bindings {
+    behavior_id: 9
+    param1: 134676509
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676507
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676486
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676505
+  }
+  bindings {
+    behavior_id: 9
+    param1: 168230941
+  }
+  bindings {
+    behavior_id: 9
+    param1: 168230941
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676505
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676486
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676507
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676509
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458979
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458978
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458976
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458977
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458977
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458976
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458978
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458979
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676509
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676507
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676486
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676505
+  }
+  bindings {
+    behavior_id: 9
+    param1: 168230941
+  }
+  bindings {
+    behavior_id: 9
+    param1: 168230941
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676505
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676486
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676507
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676509
+  }
+  bindings {
+    behavior_id: 1
+    param1: 4
+  }
+  bindings {
+    behavior_id: 1
+    param1: 1
+  }
+  bindings {
+    behavior_id: 1
+    param1: 2
+  }
+  bindings {
+    behavior_id: 1
+    param1: 2
+  }
+  bindings {
+    behavior_id: 1
+    param1: 1
+  }
+  bindings {
+    behavior_id: 1
+    param1: 4
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+}
+layers {
+  id: 4
+  name: "Num"
+  bindings {
+    behavior_id: 9
+    param1: 458799
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458788
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458789
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458790
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458800
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 17
+  }
+  bindings {
+    behavior_id: 9
+    param1: 67567620
+  }
+  bindings {
+    behavior_id: 35
+  }
+  bindings {
+    behavior_id: 38
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458803
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458785
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458786
+  }
+  bindings {
+    behavior_id: 12
+    param1: 458977
+    param2: 458787
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458798
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458977
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458976
+  }
+  bindings {
+    behavior_id: 39
+    param1: 458982
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458979
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458805
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458782
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458783
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458784
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458801
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 25
+  }
+  bindings {
+    behavior_id: 24
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458982
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458807
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458791
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458797
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+}
+layers {
+  id: 5
+  name: "Sym"
+  bindings {
+    behavior_id: 9
+    param1: 34013231
+  }
+  bindings {
+    behavior_id: 9
+    param1: 34013220
+  }
+  bindings {
+    behavior_id: 9
+    param1: 34013221
+  }
+  bindings {
+    behavior_id: 9
+    param1: 34013222
+  }
+  bindings {
+    behavior_id: 9
+    param1: 34013232
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 17
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 9
+    param1: 34013235
+  }
+  bindings {
+    behavior_id: 9
+    param1: 34013217
+  }
+  bindings {
+    behavior_id: 9
+    param1: 34013218
+  }
+  bindings {
+    behavior_id: 9
+    param1: 34013219
+  }
+  bindings {
+    behavior_id: 9
+    param1: 34013230
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458977
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 9
+    param1: 34013237
+  }
+  bindings {
+    behavior_id: 9
+    param1: 34013214
+  }
+  bindings {
+    behavior_id: 9
+    param1: 34013215
+  }
+  bindings {
+    behavior_id: 9
+    param1: 34013216
+  }
+  bindings {
+    behavior_id: 9
+    param1: 34013233
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 22
+  }
+  bindings {
+    behavior_id: 21
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458982
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 9
+    param1: 34013222
+  }
+  bindings {
+    behavior_id: 9
+    param1: 34013223
+  }
+  bindings {
+    behavior_id: 9
+    param1: 34013229
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+}
+layers {
+  id: 6
+  name: "Fun"
+  bindings {
+    behavior_id: 9
+    param1: 458821
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458816
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458817
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458818
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458822
+  }
+  bindings {
+    behavior_id: 40
+    param1: 3
+  }
+  bindings {
+    behavior_id: 17
+  }
+  bindings {
+    behavior_id: 40
+    param1: 3
+    param2: 1
+  }
+  bindings {
+    behavior_id: 40
+    param1: 3
+    param2: 2
+  }
+  bindings {
+    behavior_id: 40
+    param1: 3
+    param2: 3
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458820
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458813
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458814
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458815
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458823
+  }
+  bindings {
+    behavior_id: 40
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458977
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458976
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458978
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458979
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458819
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458810
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458811
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458812
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458824
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 18
+  }
+  bindings {
+    behavior_id: 19
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458982
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458853
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458796
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458795
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+}
+layers {
+  id: 7
+  name: "Media"
+  bindings {
+    behavior_id: 20
+  }
+  bindings {
+    behavior_id: 6
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 17
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 9
+    param1: 168230941
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676505
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676486
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676507
+  }
+  bindings {
+    behavior_id: 9
+    param1: 134676509
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458979
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458978
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458976
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458977
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 20
+  }
+  bindings {
+    behavior_id: 9
+    param1: 786614
+  }
+  bindings {
+    behavior_id: 9
+    param1: 786666
+  }
+  bindings {
+    behavior_id: 9
+    param1: 786665
+  }
+  bindings {
+    behavior_id: 9
+    param1: 786613
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458982
+  }
+  bindings {
+    behavior_id: 22
+  }
+  bindings {
+    behavior_id: 21
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 3
+    param1: 4294311936
+  }
+  bindings {
+    behavior_id: 3
+    param1: 65526
+  }
+  bindings {
+    behavior_id: 3
+    param1: 10
+  }
+  bindings {
+    behavior_id: 3
+    param1: 655360
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 1
+    param1: 2
+  }
+  bindings {
+    behavior_id: 1
+    param1: 1
+  }
+  bindings {
+    behavior_id: 9
+    param1: 786658
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+}
+available_layers: 4
+max_layer_name_length: 20
+
