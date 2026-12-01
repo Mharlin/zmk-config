@@ -7,9 +7,9 @@ Nav layer (hold the Space thumb) sends one plain Hyper chord per app. Hyper = Cm
 | Q-position | Slack | Hyper+S |
 | W-position | Herdr | Hyper+H |
 | F-position | VS Code | Hyper+V |
-| P-position | IntelliJ IDEA | Hyper+I |
+| P-position | Gemini | Hyper+G |
 | B-position | Zen | Hyper+Z |
-| G-position | Logseq | Hyper+L |
+| G-position | Obsidian | Hyper+O |
 | V-position | Claude | Hyper+C |
 
 ## Which tool owns the chords: Alfred
@@ -20,8 +20,10 @@ Do not enable both. Karabiner grabs the key before Alfred sees it, so with both 
 
 ## Files
 
-- `Piantor-Hyper-Launchers.alfredworkflow`: import by double-click. Built by `scripts/build_alfred_workflow.py` (the Herdr path is `~/Applications/Herdr.app`, the rest are in `/Applications`). The plist keys for the hotkey and "toggle" option were written from the workflow format, not exported from Alfred, so check the 7 hotkeys and the toggle checkbox once after import and re-export from Alfred if anything is off.
-- `karabiner-launcher.json`: Karabiner complex modifications, passes `karabiner_cli --lint-complex-modifications`. Import via Karabiner-Elements, Complex Modifications, Add predefined rule, Import from file.
+- `Piantor-Hyper-Launchers.alfredworkflow`: standalone export, only needed to set Alfred up on another Mac. Built by `scripts/build_alfred_workflow.py`.
+- `python3 scripts/build_alfred_workflow.py --install` writes the workflow straight into Alfred's workflows folder (`~/.config/alfred/Alfred.alfredpreferences/workflows/`, the sync folder), then `osascript -e 'tell application id "com.runningwithcrayons.Alfred" to reload workflow "com.mharlin.piantor-hyper-launchers"'` reloads it. Changing an app means editing `APPS` in that script and re-running, with no manual import. Installed 2026-12-01.
+- `karabiner-launcher.json`: Karabiner fallback, passes `karabiner_cli --lint-complex-modifications`. Not installed.
+- The hotkey and "toggle" plist keys were written from the workflow format, not exported from Alfred. Alfred loads the workflow by its bundle id, but no chord has been pressed on a real keyboard yet. If one does nothing, open the workflow in Alfred, fix it, and re-export.
 
 ## Conflict check against the existing Karabiner config
 

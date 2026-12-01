@@ -34,8 +34,8 @@ Current Nav layer (hold the left-middle thumb, Space). Proposal column is a sugg
 
 | Key group | Current | Proposal |
 | --- | --- | --- |
-| Left top row | Slack, Herdr, VS Code, IntelliJ launcher chords (Zen is in the inner column) | Keep, now Hyper chords (item 3) |
-| Left inner column | Zen (top), Logseq (home), Claude (bottom) launcher chords | Keep, same |
+| Left top row | Slack, Herdr, VS Code, Gemini launcher chords (Zen is in the inner column) | Keep, now Hyper chords (item 3) |
+| Left inner column | Zen (top), Obsidian (home), Claude (bottom) launcher chords | Keep, same |
 | Left home row | GUI, Alt, Ctrl, Shift as plain held modifiers | Keep. Note they are plain `&kp`, not sticky, despite older notes |
 | Left bottom row | `td_base`, `td_num` layer-lock double-taps (the D-position `td_nav` self-lock was removed, it could not work) | Keep, check both are actually used |
 | Left thumbs | all `&none` | Candidate slots for Esc, Tab or Cmd+Tab |
@@ -51,7 +51,7 @@ Current Nav layer (hold the left-middle thumb, Space). Proposal column is a sugg
 
 Done: the 7 Nav launcher keys are plain `&kp LG(LA(LC(LS(<letter>))))` Hyper chords in the keymap, the `app_*` macros are removed, and `docs/launcher/` holds the Alfred workflow (the pick, Powerpack is licensed) and a Karabiner fallback. Chords and conflict check: `docs/launcher/README.md`.
 
-- [ ] Import `docs/launcher/Piantor-Hyper-Launchers.alfredworkflow` into Alfred, check the 7 hotkeys and "Toggle visibility for apps". Do not also enable the Karabiner file.
+- [x] Alfred workflow installed straight into Alfred's sync folder (`scripts/build_alfred_workflow.py --install`). [ ] Check one chord opens its app and the same chord hides it again. Do not also enable the Karabiner file.
 - [ ] Rebind the 7 Nav keys on the keyboard: Studio, or `zmk-studio-cli` with the left half on USB (unlock first). The flash of run 46599285347 is not needed for this, the flashed build has `&kp`.
 - [ ] After the next flash and Restore Stock Settings, confirm the keymap's chords are what the keyboard holds.
 

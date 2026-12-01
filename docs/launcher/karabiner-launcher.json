@@ -6,8 +6,22 @@
       "manipulators": [
         {
           "type": "basic",
-          "from": { "key_code": "s", "modifiers": { "mandatory": ["command", "control", "option", "shift"] } },
-          "to": [{ "shell_command": "open -a 'Slack'" }]
+          "from": {
+            "key_code": "s",
+            "modifiers": {
+              "mandatory": [
+                "command",
+                "control",
+                "option",
+                "shift"
+              ]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "open -a 'Slack'"
+            }
+          ]
         }
       ]
     },
@@ -16,8 +30,22 @@
       "manipulators": [
         {
           "type": "basic",
-          "from": { "key_code": "h", "modifiers": { "mandatory": ["command", "control", "option", "shift"] } },
-          "to": [{ "shell_command": "open -a 'Herdr'" }]
+          "from": {
+            "key_code": "h",
+            "modifiers": {
+              "mandatory": [
+                "command",
+                "control",
+                "option",
+                "shift"
+              ]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "open -a 'Herdr'"
+            }
+          ]
         }
       ]
     },
@@ -26,18 +54,46 @@
       "manipulators": [
         {
           "type": "basic",
-          "from": { "key_code": "v", "modifiers": { "mandatory": ["command", "control", "option", "shift"] } },
-          "to": [{ "shell_command": "open -a 'Visual Studio Code'" }]
+          "from": {
+            "key_code": "v",
+            "modifiers": {
+              "mandatory": [
+                "command",
+                "control",
+                "option",
+                "shift"
+              ]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "open -a 'Visual Studio Code'"
+            }
+          ]
         }
       ]
     },
     {
-      "description": "Hyper+I opens IntelliJ IDEA",
+      "description": "Hyper+G opens Gemini",
       "manipulators": [
         {
           "type": "basic",
-          "from": { "key_code": "i", "modifiers": { "mandatory": ["command", "control", "option", "shift"] } },
-          "to": [{ "shell_command": "open -a 'IntelliJ IDEA'" }]
+          "from": {
+            "key_code": "g",
+            "modifiers": {
+              "mandatory": [
+                "command",
+                "control",
+                "option",
+                "shift"
+              ]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "open -a 'Gemini'"
+            }
+          ]
         }
       ]
     },
@@ -46,18 +102,46 @@
       "manipulators": [
         {
           "type": "basic",
-          "from": { "key_code": "z", "modifiers": { "mandatory": ["command", "control", "option", "shift"] } },
-          "to": [{ "shell_command": "open -a 'Zen'" }]
+          "from": {
+            "key_code": "z",
+            "modifiers": {
+              "mandatory": [
+                "command",
+                "control",
+                "option",
+                "shift"
+              ]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "open -a 'Zen'"
+            }
+          ]
         }
       ]
     },
     {
-      "description": "Hyper+L opens Logseq",
+      "description": "Hyper+O opens Obsidian",
       "manipulators": [
         {
           "type": "basic",
-          "from": { "key_code": "l", "modifiers": { "mandatory": ["command", "control", "option", "shift"] } },
-          "to": [{ "shell_command": "open -a 'Logseq'" }]
+          "from": {
+            "key_code": "o",
+            "modifiers": {
+              "mandatory": [
+                "command",
+                "control",
+                "option",
+                "shift"
+              ]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "open -a 'Obsidian'"
+            }
+          ]
         }
       ]
     },
@@ -66,8 +150,22 @@
       "manipulators": [
         {
           "type": "basic",
-          "from": { "key_code": "c", "modifiers": { "mandatory": ["command", "control", "option", "shift"] } },
-          "to": [{ "shell_command": "open -a 'Claude'" }]
+          "from": {
+            "key_code": "c",
+            "modifiers": {
+              "mandatory": [
+                "command",
+                "control",
+                "option",
+                "shift"
+              ]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "open -a 'Claude'"
+            }
+          ]
         }
       ]
     }

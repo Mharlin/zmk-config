@@ -183,8 +183,8 @@
         nav_layer {
             display-name = "Nav";
             bindings = <
-&kp LG(LA(LC(LS(S))))  &kp LG(LA(LC(LS(H))))  &kp LG(LA(LC(LS(V))))  &kp LG(LA(LC(LS(I))))  &kp LG(LA(LC(LS(Z))))  SC_REDO  SC_PASTE  SC_COPY  SC_CUT  SC_UNDO
-&kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &kp LG(LA(LC(LS(L))))  &caps_word  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT
+&kp LG(LA(LC(LS(S))))  &kp LG(LA(LC(LS(H))))  &kp LG(LA(LC(LS(V))))  &kp LG(LA(LC(LS(G))))  &kp LG(LA(LC(LS(Z))))  SC_REDO  SC_PASTE  SC_COPY  SC_CUT  SC_UNDO
+&kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &kp LG(LA(LC(LS(O))))  &caps_word  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT
 &none  &td_base  &td_num  &none  &kp LG(LA(LC(LS(C))))  &kp INS  &kp HOME  &kp PG_DN  &kp PG_UP  &kp END
                                  &none        &none          &none           &kp RET   &kp BSPC  &kp DEL
             >;

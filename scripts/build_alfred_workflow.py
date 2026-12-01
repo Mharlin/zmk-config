@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
-"""Build docs/launcher/Piantor-Hyper-Launchers.alfredworkflow: one Hyper+letter hotkey per app."""
+"""Build docs/launcher/Piantor-Hyper-Launchers.alfredworkflow: one Hyper+letter hotkey per app.
+
+--install also writes the workflow straight into Alfred's workflows folder, so edits here need no manual import.
+"""
 import plistlib
+import sys
 import uuid
 import zipfile
 from pathlib import Path
@@ -11,9 +15,9 @@ APPS = [
     ("S", 1, "/Applications/Slack.app"),
     ("H", 4, str(Path.home() / "Applications/Herdr.app")),
     ("V", 9, "/Applications/Visual Studio Code.app"),
-    ("I", 34, "/Applications/IntelliJ IDEA.app"),
+    ("G", 5, "/Applications/Gemini.app"),
     ("Z", 6, "/Applications/Zen.app"),
-    ("L", 37, "/Applications/Logseq.app"),
+    ("O", 31, "/Applications/Obsidian.app"),
     ("C", 8, "/Applications/Claude.app"),
 ]
 
@@ -38,7 +42,7 @@ info = {
     "bundleid": "com.mharlin.piantor-hyper-launchers", "name": "Piantor Hyper Launchers",
     "createdby": "Mharlin", "category": "Productivity", "disabled": False, "webaddress": "",
     "description": "Hyper+letter launches or toggles an app, sent by the Piantor Nav layer",
-    "readme": "Hyper = Cmd+Opt+Ctrl+Shift. S Slack, H Herdr, V VS Code, I IntelliJ, Z Zen, L Logseq, C Claude. Same key hides the app again.",
+    "readme": "Hyper = Cmd+Opt+Ctrl+Shift. S Slack, H Herdr, V VS Code, G Gemini, Z Zen, O Obsidian, C Claude. Same key hides the app again.",
     "connections": connections, "objects": objects, "uidata": uidata, "variables": {}, "variablesdontexport": [],
 }
 
@@ -46,3 +50,11 @@ out = Path(__file__).resolve().parent.parent / "docs/launcher/Piantor-Hyper-Laun
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("info.plist", plistlib.dumps(info))
 print(out)
+
+if "--install" in sys.argv:
+    # Alfred sync folder: defaults read com.runningwithcrayons.Alfred-Preferences syncfolder
+    workflows = Path.home() / ".config/alfred/Alfred.alfredpreferences/workflows"
+    folder = workflows / ("user.workflow." + str(uuid.uuid5(uuid.NAMESPACE_URL, info["bundleid"])).upper())
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "info.plist").write_bytes(plistlib.dumps(info))
+    print(folder)
