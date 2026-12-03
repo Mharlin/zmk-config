@@ -57,6 +57,12 @@ Done: the 7 Nav launcher keys are plain `&kp LG(LA(LC(LS(<letter>))))` Hyper cho
 - [x] Hyper+D (D), Hyper+W (Z) and Hyper+X (X) on Nav, Alfred actions installed, applied to the keyboard through Studio with no flash (bead users-planning-1mp95).
 - [x] Karabiner check: `rst` typed on the Piantor came out as `rst` (2026-12-01), no change to Karabiner needed.
 
+## Open bug: fast "th" hides Herdr and opens a tab (seen several times, 2026-12-03)
+
+- [ ] Cause not found. The matching Herdr binds are `cmd-h` (hide), `cmd-m` (minimize) and `cmd-t` (new tab), but the T-position key is a Shift hold-tap and the keymap sends no Cmd. Karabiner EventViewer shows only `t`, `h`.
+- Karabiner's Colemak-DH rule has no device condition and the Piantor (vendor 7504) is not in the profile's device list, yet `rst` passes unchanged, so the rule is probably not applied.
+- Next: capture events after Karabiner with modifier flags. An event tap from a terminal logged nothing, so grant Input Monitoring to the terminal first. Then repeat while the misfire happens, and compare with the live Studio state (`zmk-studio-cli get-keymap`, needs USB).
+
 ## Ideas
 
 - [ ] Add more items here as they come up.
