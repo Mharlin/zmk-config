@@ -657,7 +657,8 @@ layers {
     param1: 458800
   }
   bindings {
-    behavior_id: 15
+    behavior_id: 16
+    param1: 8
   }
   bindings {
     behavior_id: 17
@@ -1225,6 +1226,289 @@ layers {
   bindings {
   }
 }
-available_layers: 4
+layers {
+  id: 8
+  name: "Game"
+  bindings {
+    behavior_id: 9
+    param1: 458772
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458778
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458760
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458773
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458775
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458780
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458776
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458764
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458770
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458771
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458756
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458774
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458759
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458761
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458762
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458763
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458765
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458766
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458767
+  }
+  bindings {
+    behavior_id: 17
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458781
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458779
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458758
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458777
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458757
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458769
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458768
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458806
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458807
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458808
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458793
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458796
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458977
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458976
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458792
+  }
+  bindings {
+    behavior_id: 9
+    param1: 458795
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+}
+layers {
+  id: 9
+  name: "Spare"
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 17
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+    behavior_id: 15
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+  bindings {
+  }
+}
+available_layers: 2
 max_layer_name_length: 20
 

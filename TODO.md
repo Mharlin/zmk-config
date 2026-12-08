@@ -2,6 +2,11 @@
 
 Ideas and things to implement for the Piantor Pro BT keymap. Plain checklist, newest ideas at the bottom of each group.
 
+## 0. New layers
+
+- [ ] Hardware-check Game: tap the J-position key on Num to lock, type, double-tap the O-position key to leave. Check it survives a power cycle.
+- [ ] Decide what the Spare layer (id 9) is for, and add an entry key for it.
+
 ## 1. Verify the prepared Studio build
 
 - [x] Flash the prepared combined Studio USB/BLE build to the left half; it returned over USB on 30 November 2026. The right half does not need a flash for central keymap changes.

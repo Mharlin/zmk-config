@@ -1,7 +1,7 @@
 # AGENTS.md - zmk-config (Piantor Pro BT, 36-key)
 
 ## What this is
-ZMK firmware config for a Keebart **Piantor Pro BT, 36-key (5-column)** wireless split keyboard. The keymap is a port of the owner's QMK Kyria keymap (`keyboards/splitkb/kyria/keymaps/mharlin` in the `mharlin/qmk_firmware` fork): Colemak-DH, home row mods, 8 layers (Base, Nav, Mouse, Button, Num, Sym, Fun, Media).
+ZMK firmware config for a Keebart **Piantor Pro BT, 36-key (5-column)** wireless split keyboard. The keymap is a port of the owner's QMK Kyria keymap (`keyboards/splitkb/kyria/keymaps/mharlin` in the `mharlin/qmk_firmware` fork): Colemak-DH, home row mods, 8 layers (Base, Nav, Mouse, Button, Num, Sym, Fun, Media) plus Game (QWERTY, lock with the J-position key on Num) and Spare (empty).
 
 ## Layout
 - `config/piantor_pro_bt_5col.keymap` - the keymap (edit this)
@@ -28,6 +28,10 @@ ZMK firmware config for a Keebart **Piantor Pro BT, 36-key (5-column)** wireless
 - Esc/Media + Q-position enters the left bootloader; Esc/Media + M-position enters the right bootloader. Only the half whose key is pressed resets.
 - The left half was flashed on 30 November 2026 with the prepared Studio USB/BLE firmware and returned over USB; Studio access remains to be verified. Earlier Studio BLE readback and Backspace/Num tap-then-hold repeat were verified. Delete/Fun repeat was flashed but has not been hardware verified; it replaces F13. Central keymap changes need only a left flash.
 - Studio saved bindings can override later firmware keymap defaults; inspect and preserve them before applying firmware. See README for restore implications.
+
+## Layers added without flashing (2026-12-08)
+- Game (id 8) and Spare (id 9) were added in Studio state with `zmk-studio-cli keymap add-layer`, `set-layer-props`, `set-layer-binding` (`&to` is behavior 16, param1 = layer id) and `save-changes`; the keymap mirrors them as `game_layer` / `spare_layer`. Two reserved slots are left (`available_layers: 2`), so more layers can be added the same way. Studio port on this Mac: `/dev/cu.usbmodem101`; Zen's ZMK Studio tab must be closed or it holds the port.
+- Not hardware verified: Game typing, the lock key and the exit, and persistence across a power cycle.
 
 ## Still to verify on hardware
 - Delete/Fun tap, hold and tap-then-hold repeat; home row mods and other thumb layer-taps

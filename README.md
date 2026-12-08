@@ -1,6 +1,6 @@
 # ZMK config - Piantor Pro BT
 
-36-key (5-column) Piantor Pro BT. Port of my QMK Kyria keymap (Colemak-DH, home row mods, 8 layers) to ZMK.
+36-key (5-column) Piantor Pro BT. Port of my QMK Kyria keymap (Colemak-DH, home row mods, 8 layers plus Game and Spare) to ZMK.
 
 - Ideas and things still to do (flash for Studio, Nav shortcuts review, better app launching): [TODO.md](TODO.md)
 - Keymap: `config/piantor_pro_bt_5col.keymap`, options: `config/piantor_pro_bt_5col.conf`
@@ -15,7 +15,7 @@
 - ZMK Studio (change key bindings without rebuilding, not yet tested on hardware): the left half is built with the `studio-rpc-usb-uart` snippet. Connect the left half over USB, hold the Esc thumb and press the W-position key (Media layer) to unlock, then open [zmk.studio](https://zmk.studio). Studio can only rebind a key to a behavior that already exists in the firmware, so it cannot change what a macro types. The Nav-layer app launchers are plain Hyper chords for that reason, see `docs/launcher/`.
 - Nav layer, bottom row: Z-position sends Hyper+W (Alfred types `/wrap`) and X-position sends Hyper+X (Alfred types `/handoff`), both without Enter, D-position sends Hyper+D (COS dashboard). All three run in Alfred on this Mac. The double-tap lock back to Base sits on the Esc thumb of the Nav layer.
 - Layer locks: double-tap a lock key on a layer you reach by holding a different thumb (hold the Backspace thumb, double-tap the comma-position key, to lock Nav). A lock key on the layer being held undoes itself when the thumb is released (ZMK v0.3 shares one on/off state per layer), so those keys are `&none`. Fun has no lock.
-- Two reserved layers (`extra_layer_1`, `extra_layer_2`) are built in so Studio can add layers without a reflash.
+- Layers 9 and 10, Game and Spare, were added with `zmk-studio-cli` (`keymap add-layer`, no flash) on 2026-12-08 and mirrored in the keymap. Game is plain QWERTY without home row mods: Esc, Space, Shift left thumbs, Ctrl, Enter, Tab right thumbs. Tap the J-position key on the Num layer (hold the Backspace thumb) to lock to Game; double-tap the O-position key on Game to return to Base. Spare is empty (only a double-tap Base exit on the Esc thumb), reprogram it with Studio or the CLI. Two reserved slots remain for more layers.
 
 ## Studio and the repo
 The Studio state (stored on the left half) is the master for key bindings and the repo keymap mirrors it. Studio has no export, so the mirror is updated by hand or with the [zmk-studio-cli](https://github.com/electronicmaterialsoffice/zmk-studio-cli) over USB (`keymap get-keymap`, `set-layer-binding`, `save-changes`). Edits to the `.keymap` file are ignored by a keyboard that already holds Studio state until "Restore Stock Settings" is run. Flash only for new behaviors, macros or timings, then restore stock settings once and re-apply the Studio edits. Workflow details and the flash and Alfred-on-another-Mac runbooks: `AGENTS.md`.
@@ -23,7 +23,7 @@ The Studio state (stored on the left half) is the master for key bindings and th
 ## Layout
 ![Keymap, all layers](docs/layout.png)
 
-All 8 layers with colour coding, how to reach each layer, and the real key positions. Open [docs/layout.html](docs/layout.html) locally for the live version. After changing the keymap, regenerate it with `python3 scripts/render_layout.py`. The PNG is a screenshot of that page.
+All 10 layers with colour coding, how to reach each layer, and the real key positions. Open [docs/layout.html](docs/layout.html) locally for the live version. After changing the keymap, regenerate it with `python3 scripts/render_layout.py`. The PNG is a screenshot of that page.
 
 ## Local build
 `scripts/build-firmware.sh` builds all targets from `build.yaml` in Docker (`zmkfirmware/zmk-build-arm:stable`) and writes `.uf2` files to `.build/firmware/` (gitignored). Needs Docker and python3; no local west/Zephyr SDK install required.

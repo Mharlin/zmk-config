@@ -26,7 +26,7 @@ SYM = {
 }
 MODS = {"LGUI": "⌘", "LALT": "⌥", "LCTRL": "⌃", "LSHFT": "⇧", "RALT": "⌥R"}
 LAYERS = {"BASE": "Base", "NAV": "Nav", "MOUSE": "Mouse", "BUTTON": "Button", "NUM": "Num",
-          "SYM": "Sym", "FUN": "Fun", "MEDIA": "Media"}
+          "SYM": "Sym", "FUN": "Fun", "MEDIA": "Media", "GAME": "Game", "SPARE": "Spare"}
 SC = {"SC_REDO": "Redo", "SC_PASTE": "Paste", "SC_COPY": "Copy", "SC_CUT": "Cut", "SC_UNDO": "Undo"}
 TD = {"td_base": "Base", "td_num": "Num", "td_nav": "Nav", "td_sym": "Sym", "td_mouse": "Mouse",
       "td_fun": "Fun", "td_media": "Media"}
@@ -67,6 +67,8 @@ def label(b):
         return ("Del", "Fun", "layer")
     if name == "&sk":
         return (kp(p[0]), "sticky", "mod")
+    if name == "&to":
+        return ("", "lock " + LAYERS[p[0]], "lock")
     if name.startswith("&td_"):
         return ("", "2× " + TD[name[1:]], "lock")
     if name == "&mmv":
@@ -137,6 +139,11 @@ for layer, toks in zip(layers, raw):
     for pos, b in enumerate(toks):
         if b[0] in TD_KEYS:
             by_name[TD[b[0][1:]]]["locks"].append("%s layer, %s" % (layer["name"], where(pos)))
+for layer, toks in zip(layers, raw):
+    for pos, b in enumerate(toks):
+        if b[0] == "&to":
+            by_name[LAYERS[b[1]]]["locks"].append("%s layer, %s (single tap)" % (layer["name"], where(pos)))
+            layer["keys"][pos]["held"] = False
 by_name["Base"]["how"].append("Default layer")
 
 html = template_path.read_text().replace("__DATA__", json.dumps(layers, ensure_ascii=False))
