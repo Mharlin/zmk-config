@@ -1350,7 +1350,7 @@ layers {
   }
   bindings {
     behavior_id: 9
-    param1: 458793
+    param1: 458976
   }
   bindings {
     behavior_id: 9
@@ -1362,7 +1362,7 @@ layers {
   }
   bindings {
     behavior_id: 9
-    param1: 458976
+    param1: 458793
   }
   bindings {
     behavior_id: 9
