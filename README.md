@@ -87,7 +87,7 @@ The left firmware enables ZMK Studio over BLE and USB. The build puts
 `&studio_unlock` on the Media layer at the left W position: hold the Esc thumb
 and press that key. The left half was flashed with this build and its firmware
 readback was verified on 27 November 2026.
-The USB-enabled build with four extra reserved layers was flashed to the left half on 30 November 2026; the keyboard returned over USB, but Studio access and extra layers still need verification. The right half does not need Studio enabled for central keymap changes. Normal firmware flashes retain
+The USB-enabled build with two extra reserved layers (`extra_layer_1/2`) was flashed to the left half on 30 November 2026; the keyboard returned over USB, but Studio access and extra layers still need verification. The right half does not need Studio enabled for central keymap changes. Normal firmware flashes retain
 Bluetooth pairings; do not flash settings-reset firmware for this feature.
 
 The `tools/studio_rpc/studio.py` client is an experimental macOS BLE client for
