@@ -3,6 +3,7 @@
 
 --install also writes the workflow straight into Alfred's workflows folder, so edits here need no manual import.
 """
+import json
 import plistlib
 import subprocess
 import sys
@@ -70,10 +71,21 @@ if "--install" in sys.argv:
     for _, _, app in APPS:
         if not Path(app).exists():
             print("warning: missing app", app)
-    sync = subprocess.run(["defaults", "read", "com.runningwithcrayons.Alfred-Preferences", "syncfolder"],
-                          capture_output=True, text=True).stdout.strip()
-    prefs = Path(sync).expanduser() if sync else Path.home() / "Library/Application Support/Alfred"
-    folder = prefs / "Alfred.alfredpreferences/workflows" / (
+    # Alfred 5/6 record the live preferences bundle in prefs.json ("current"); older setups use the
+    # syncfolder default. Fall back to the default location.
+    support = Path.home() / "Library/Application Support/Alfred"
+    prefs_bundle = None
+    try:
+        current = json.loads((support / "prefs.json").read_text()).get("current")
+        if current:
+            prefs_bundle = Path(current).expanduser()
+    except (OSError, ValueError):
+        pass
+    if prefs_bundle is None:
+        sync = subprocess.run(["defaults", "read", "com.runningwithcrayons.Alfred-Preferences", "syncfolder"],
+                              capture_output=True, text=True).stdout.strip()
+        prefs_bundle = (Path(sync).expanduser() if sync else support) / "Alfred.alfredpreferences"
+    folder = prefs_bundle / "workflows" / (
         "user.workflow." + str(uuid.uuid5(uuid.NAMESPACE_URL, info["bundleid"])).upper())
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "info.plist").write_bytes(plistlib.dumps(info))
