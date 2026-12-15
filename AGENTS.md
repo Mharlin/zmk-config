@@ -63,6 +63,6 @@ Ask the agent "install the Alfred launcher workflow". It runs, in a clone of thi
 - Studio can only point a key at a behavior already in the firmware. Macro text, tap-dance and hold-tap settings and timings, and the layer count (2 reserved layers `extra_layer_1/2`) need a keymap change, a CI build and a flash.
 - A keyboard that holds Studio state ignores `.keymap` edits until "Restore Stock Settings" in Studio. After flashing a keymap change: restore stock settings once, then re-apply the Studio edits. Plain `.uf2` flashes keep Studio state, `*_settings_reset.uf2` wipes it.
 - Only the left half needs flashing for keymap changes (it is the central and holds all layers and behaviors). Flash the right half only for pairing or board-level changes.
-- Whenever a Studio edit is mirrored, regenerate `docs/layout.html` and `docs/layout.png`.
+- Whenever a Studio edit is mirrored, regenerate `docs/layout.html` and `docs/layout.png`. Also refresh the personal wiki pictures: `python3 scripts/render_wiki_svgs.py ~/work/llm-wiki/personal/attachments/piantor-keymap`, then commit and push them to `Mharlin/personlig-llm-wiki` (page `personal/tools/piantor-keymap.md`).
 - Always name a key position by the letter it has on the Base layer (e.g. "the H-position key", "the Space thumb"), never by row/column counting or a numeric index. `scripts/render_layout.py` follows the same rule.
 - Don't commit `*.uf2` (gitignored by the template).
