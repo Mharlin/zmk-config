@@ -33,7 +33,7 @@ TD = {"td_base": "Base", "td_num": "Num", "td_nav": "Nav", "td_sym": "Sym", "td_
 
 
 TD_KEYS = {"&" + k for k in TD}
-HYPER = {"S": "Slack", "H": "Herdr", "V": "VS Code", "G": "Gemini", "Z": "Zen", "O": "Obsidian", "C": "Claude", "D": "COS", "W": "/wrap", "X": "/handoff"}
+HYPER = {"S": "Slack", "H": "Herdr", "V": "VS Code", "G": "Gemini", "Z": "Zen", "O": "Obsidian", "C": "Claude", "D": "COS", "W": "Split", "X": "Herdr full"}
 
 
 def kp(name):
